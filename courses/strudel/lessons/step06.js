@@ -134,3 +134,135 @@ window.LESSONS.push({
     { title: 'Tonal functions', url: 'https://strudel.cc/learn/tonal/' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'chords-by-name',
+  step: 6,
+  title: 'Name the chord, Strudel finds the notes',
+  summary: 'Mara wants piano chords under her melody. Typing every note by hand works, but two chord names and one function give her the same thing with smooth changes.',
+  code: { js: `
+    // note("[c3,eb3,g3]")   a chord by hand: three notes at once //@hand
+    chord("<Cm7 Fm7>")       // chord names, one per cycle //@names
+      .voicing()             // names become notes, kept close together //@voicing
+      .s("piano")            // played on a piano //@piano
+  ` },
+  groups: [
+    { id: 'g1', label: 'cycle 1 · Cm7', x: 300, y: 170, w: 160, h: 330, appear: 1 },
+    { id: 'g2', label: 'cycle 2 · Fm7', x: 540, y: 170, w: 160, h: 330, appear: 1 },
+  ],
+  nodes: [
+    { id: 'hand', label: 'By hand', sub: 'note("[c3,eb3,g3]")', kind: 'data', icon: 'list', tag: 'pattern', x: 140, y: 90, w: 220, hide: 1 },
+    { id: 'names', label: 'Chord names', sub: 'chord("<Cm7 Fm7>")', kind: 'data', icon: 'list', tag: 'pattern', x: 140, y: 90, w: 220, appear: 1 },
+    { id: 'voi', label: '.voicing()', sub: 'names become notes', kind: 'service', icon: 'zap', tag: 'function', x: 480, y: 90, w: 220, appear: 2 },
+    { id: 'out', label: 'Speakers', sub: '3 notes at once', kind: 'infra', icon: 'speaker', tag: 'audio', x: 830, y: 90, w: 180 },
+
+    { id: 'h3', label: 'g3', kind: 'cell', x: 480, y: 230, w: 120, hide: 1 },
+    { id: 'h2', label: 'eb3', kind: 'cell', x: 480, y: 310, w: 120, hide: 1 },
+    { id: 'h1', label: 'c3', kind: 'cell', x: 480, y: 390, w: 120, hide: 1 },
+
+    { id: 'a4', label: 'bb', kind: 'cell', x: 380, y: 225, w: 120, appear: 1 },
+    { id: 'a3', label: 'g', kind: 'cell', x: 380, y: 300, w: 120, appear: 1 },
+    { id: 'a2', label: 'eb', kind: 'cell', x: 380, y: 375, w: 120, appear: 1 },
+    { id: 'a1', label: 'c', kind: 'cell', x: 380, y: 450, w: 120, appear: 1 },
+    { id: 'b4', label: 'eb', kind: 'cell', x: 620, y: 225, w: 120, appear: 1 },
+    { id: 'b3', label: 'c', kind: 'cell', x: 620, y: 300, w: 120, appear: 1 },
+    { id: 'b2', label: 'ab', kind: 'cell', x: 620, y: 375, w: 120, appear: 1 },
+    { id: 'b1', label: 'f', kind: 'cell', x: 620, y: 450, w: 120, appear: 1 },
+    { id: 'share', label: 'Shared notes', sub: 'c and eb are in both chords', kind: 'note', x: 830, y: 335, w: 200, appear: 3 },
+  ],
+  edges: [
+    { id: 'h-o', from: 'hand', to: 'out', hide: 1 },
+    { id: 'n-v', from: 'names', to: 'voi', appear: 2 },
+    { id: 'v-o', from: 'voi', to: 'out', appear: 2 },
+  ],
+  steps: [
+    {
+      title: 'A chord is several notes at once',
+      text: [
+        'Mara wants harmony under her melody. A <b>chord</b> is several notes played at the same time.',
+        'She already knows the tool: a comma plays things in parallel. <code>note("[c3,eb3,g3]")</code> stacks three notes, and all three sound together for the whole 2 s cycle.',
+      ],
+      focus: ['hand', 'h1', 'h2', 'h3', 'out', 'h-o'],
+      flows: [{ edge: 'h-o', label: 'c3', duration: 1.8 }, { edge: 'h-o', label: 'eb3', tone: 'info', delay: 0, duration: 1.8, size: 8 }],
+      states: { h1: 'good', h2: 'good', h3: 'good' },
+      metrics: [{ label: 'Notes at once', value: '3' }, { label: 'They last', value: '2 s', tone: 'info' }],
+      code: 'hand',
+    },
+    {
+      title: 'Chords have names',
+      text: [
+        'Typing every note gets slow. Musicians use a <b>chord name</b> instead: a root letter plus a type. Cm7 means c, e flat, g, b flat. Fm7 means f, a flat, c, e flat.',
+        '<code>chord("&lt;Cm7 Fm7&gt;")</code> names one chord per cycle: 2 s of Cm7, then 2 s of Fm7.',
+      ],
+      focus: ['names', 'g1', 'g2', 'a1', 'a2', 'a3', 'a4', 'b1', 'b2', 'b3', 'b4'],
+      metrics: [{ label: 'Cm7', value: 'c eb g bb' }, { label: 'Fm7', value: 'f ab c eb' }, { label: 'Loop', value: '2 chords = 4 s', tone: 'info' }],
+      code: 'names',
+    },
+    {
+      title: '.voicing() turns names into notes',
+      text: [
+        'A name is not a sound yet. <code>.voicing()</code> looks each name up and hands the speakers real notes: four at once for Cm7, four at once for Fm7.',
+        'Mara typed two short names. The <b>voicing function</b> typed the eight notes for her.',
+      ],
+      focus: ['names', 'voi', 'out', 'n-v', 'v-o'],
+      subs: { out: '4 notes at once' },
+      flows: [{ edge: 'n-v', label: 'Cm7' }, { edge: 'v-o', label: 'c eb g bb', tone: 'good', delay: 0.9 }],
+      states: { voi: 'pulse', a1: 'good', a2: 'good', a3: 'good', a4: 'good' },
+      metrics: [{ label: 'Typed', value: '2 names' }, { label: 'Played', value: '8 notes', tone: 'good' }],
+      takeaway: 'chord() names the chord. voicing() picks the notes.',
+      code: ['names', 'voicing'],
+    },
+    {
+      title: 'It keeps the notes close together',
+      text: [
+        'The same chord can be arranged many ways, low to high. One arrangement is called a <b>voicing</b>.',
+        'For each new chord, <code>.voicing()</code> picks an arrangement near the notes it just played, the way a pianist barely moves her hand. Here that is easy: both chords contain c and e flat.',
+      ],
+      focus: ['voi', 'a1', 'a2', 'b3', 'b4', 'share', 'g1', 'g2'],
+      flows: [{ edge: 'n-v', label: 'Fm7' }, { edge: 'v-o', label: 'nearby notes', tone: 'good', delay: 0.9 }],
+      states: { a1: 'good', a2: 'good', b3: 'good', b4: 'good' },
+      metrics: [{ label: 'Shared notes', value: 'c, eb', tone: 'good' }, { label: 'Jumps', value: 'small', tone: 'good' }],
+    },
+    {
+      title: 'Mara\'s chords',
+      text: [
+        'She adds <code>.s("piano")</code> and the chords join the track: Cm7 for one cycle, Fm7 for the next, around and around every 4 s.',
+        'To try another <b>progression</b> (a row of chords) she only edits the names between the angle brackets.',
+      ],
+      focus: ['names', 'voi', 'out', 'n-v', 'v-o', 'g1', 'g2'],
+      subs: { out: 'piano chords' },
+      flows: [{ edge: 'n-v', label: 'Cm7' }, { edge: 'n-v', label: 'Fm7', tone: 'info', delay: 1.2 }, { edge: 'v-o', label: 'notes', tone: 'good', delay: 0.9 }],
+      states: { out: 'good', a1: 'good', a2: 'good', a3: 'good', a4: 'good', b1: 'good', b2: 'good', b3: 'good', b4: 'good' },
+      metrics: [{ label: 'Each chord', value: '2 s' }, { label: 'Loop', value: '4 s', tone: 'info' }],
+      takeaway: 'Write chord names. Let voicing() choose nearby notes.',
+      code: ['names', 'voicing', 'piano'],
+    },
+  ],
+  quiz: [
+    {
+      q: 'What does note("[c3,e3,g3] [f3,a3,c4]") play in one 2 s cycle?',
+      options: [
+        'Two chords of three notes, 1 s each',
+        'Six notes one after another, 0.33 s each',
+        'All six notes together for 2 s',
+        'One chord per cycle, so the loop lasts 4 s',
+      ],
+      answer: 0,
+      why: 'Commas stack notes at the same time, and the two bracket groups are two slots in a row: 2 s / 2 = 1 s per chord.',
+    },
+    {
+      q: 'Mara writes chord("<Cm7 Fm7 Gm7>").voicing(). What does .voicing() do for her?',
+      options: [
+        'Turns each name into notes, chosen near the previous chord\'s notes',
+        'Plays the notes of each chord one after another',
+        'Makes all three chords sound in the same cycle',
+      ],
+      answer: 0,
+      why: 'voicing() looks up each chord name and picks an arrangement of its notes that needs little movement from the last one. The angle brackets still give one chord per cycle.',
+    },
+  ],
+  readMore: [
+    { title: 'Understanding voicings', url: 'https://strudel.cc/understand/voicings/' },
+    { title: 'Tonal functions', url: 'https://strudel.cc/learn/tonal/' },
+  ],
+});
