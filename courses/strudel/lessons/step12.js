@@ -120,3 +120,130 @@ window.LESSONS.push({
     { title: 'Technical manual: REPL', url: 'https://strudel.cc/technical-manual/repl/' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'the-scheduler-asks-every-50-ms',
+  step: 12,
+  title: 'Why you can change the code mid-song',
+  summary: 'Mara opens the filter of her bass while it plays and the beat never stumbles: a scheduler asks the current pattern for the next 50 ms, again and again, and the next question simply goes to the new pattern.',
+  code: { js: `
+    $: s("bd*4, [~ cp]*2").bank("RolandTR909") //@drums
+    $: note("c2 c3 eb2 g2").s("sawtooth")      //@bass
+      .lpf(800)   // change to 2000, Ctrl+Enter //@lpf
+  ` },
+  nodes: [
+    { id: 'mara', label: 'Mara', sub: 'edits live', kind: 'user', icon: 'user', x: 150, y: 80, w: 170 },
+    { id: 'editor', label: 'Code editor', sub: 'strudel.cc', kind: 'app', icon: 'code', tag: 'REPL', x: 480, y: 80, w: 190 },
+    { id: 'patA', label: 'Pattern A', sub: 'bass with .lpf(800)', kind: 'data', icon: 'list', x: 170, y: 260, w: 210, hide: 4 },
+    { id: 'patB', label: 'Pattern B', sub: 'bass with .lpf(2000)', kind: 'data', icon: 'list', x: 790, y: 260, w: 210, appear: 3 },
+    { id: 'sched', label: 'Scheduler', sub: 'asks every 50 ms', kind: 'service', icon: 'clock', x: 480, y: 440, w: 200, appear: 1 },
+    { id: 'out', label: 'Speakers', sub: 'the bass line', kind: 'infra', icon: 'speaker', tag: 'audio', x: 820, y: 440, w: 160, appear: 2 },
+  ],
+  edges: [
+    { id: 'm-e', from: 'mara', to: 'editor', label: 'types' },
+    { id: 'e-a', from: 'editor', to: 'patA', label: 'Ctrl+Enter', hide: 3 },
+    { id: 'qa', from: 'sched', to: 'patA', label: 'next 50 ms?', bend: 55, appear: 1 },
+    { id: 'ha', from: 'patA', to: 'sched', label: 'haps', bend: 55, appear: 1 },
+    { id: 's-o', from: 'sched', to: 'out', label: '0.1 s ahead', appear: 2 },
+    { id: 'e-b', from: 'editor', to: 'patB', label: 'Ctrl+Enter', appear: 3 },
+    { id: 'qb', from: 'sched', to: 'patB', label: 'next 50 ms?', bend: -55, appear: 4 },
+    { id: 'hb', from: 'patB', to: 'sched', label: 'haps', bend: -55, appear: 4 },
+  ],
+  steps: [
+    {
+      title: 'The puzzle',
+      text: [
+        'Mara\'s bass is playing. She changes <code>.lpf(800)</code> to <code>.lpf(2000)</code>, presses Ctrl+Enter, and the sound opens up. The beat does not stumble, restart or skip.',
+        'A music player would have to stop the old file and load a new one. Strudel does a <b>seamless update</b>. The last lesson holds the reason: a pattern keeps no position.',
+      ],
+      focus: ['mara', 'editor', 'patA', 'm-e', 'e-a'],
+      flows: [{ edge: 'm-e' }, { edge: 'e-a', delay: 0.9 }],
+      code: ['bass', 'lpf'],
+    },
+    {
+      title: 'The scheduler asks every 50 ms',
+      text: [
+        'A pattern makes no sound by itself. A part of Strudel called the <b>scheduler</b> runs a clock and, every 50 milliseconds, asks the current pattern one question: what happens in the next small slice of time?',
+        'That is 20 questions per second, and 40 for every 2 s cycle. Each answer is a handful of haps, often none.',
+      ],
+      focus: ['sched', 'patA', 'qa', 'ha'],
+      flows: [{ edge: 'qa' }, { edge: 'ha', tone: 'good', delay: 1 }],
+      metrics: [{ label: 'A question every', value: '50 ms', tone: 'info' }, { label: 'Per second', value: '20' }, { label: 'Per cycle', value: '40' }],
+      code: 'bass',
+    },
+    {
+      title: 'Haps are booked 0.1 s ahead',
+      text: [
+        'The scheduler hands each hap to the audio engine with an exact start time, about 0.1 s in the future. This head start is the <b>lookahead</b>.',
+        'It gives the browser time to get the sound ready, so every note starts exactly on time even when the computer is busy.',
+      ],
+      focus: ['sched', 'out', 's-o', 'ha'],
+      flows: [{ edge: 'ha', tone: 'good' }, { edge: 's-o', tone: 'good', delay: 1 }],
+      metrics: [{ label: 'Lookahead', value: '0.1 s', tone: 'info' }],
+      code: 'bass',
+    },
+    {
+      title: 'Ctrl+Enter builds a second pattern',
+      text: [
+        'Now Mara presses Ctrl+Enter. Strudel reads the code again and builds a new pattern, B, with the filter at 2000 Hz.',
+        'Nothing is stopped. For this instant both patterns exist, and the scheduler has only one small job left: a <b>swap</b>. It makes a note that B is now the current pattern.',
+      ],
+      focus: ['editor', 'patB', 'e-b', 'mara', 'm-e'],
+      flows: [{ edge: 'm-e' }, { edge: 'e-b', tone: 'info', delay: 0.9 }],
+      labels: { 'm-e': '.lpf(2000)' },
+      states: { patB: 'pulse' },
+      metrics: [{ label: 'Pattern A', value: 'still answering', tone: 'info' }, { label: 'Pattern B', value: 'ready' , tone: 'good' }],
+      code: 'lpf',
+    },
+    {
+      title: 'The next question goes to B',
+      text: [
+        'At most 50 ms later the scheduler asks again, and this question goes to pattern B. The clock did not stop, so the question is about the same moment of the song as it would have been for A.',
+        'B has no position to catch up on. It answers for that <b>moment in the cycle</b> directly, and the bass continues, brighter.',
+      ],
+      focus: ['sched', 'patB', 'out', 'qb', 'hb', 's-o'],
+      flows: [{ edge: 'qb' }, { edge: 'hb', tone: 'good', delay: 1 }, { edge: 's-o', tone: 'good', delay: 2 }],
+      states: { patB: 'good' },
+      subs: { out: 'brighter bass' },
+      labels: { hb: 'haps, lpf 2000' },
+      metrics: [{ label: 'Clock', value: 'never stopped', tone: 'good' }],
+      takeaway: 'Same clock, new pattern. Nothing restarts.',
+      code: 'lpf',
+    },
+    {
+      title: 'Heard within about 0.15 s',
+      text: [
+        'Add it up: at most 50 ms until the next question, plus the 0.1 s lookahead. The change reaches the speakers within about 0.15 s.',
+        'That delay is the <b>latency</b> of the instrument. It is less than a third of one 0.5 s beat, short enough to play by ear.',
+      ],
+      focus: ['sched', 'patB', 'out', 'qb', 'hb', 's-o'],
+      states: { sched: 'good', patB: 'good', out: 'good', editor: 'good' },
+      metrics: [{ label: 'Wait for a question', value: '≤ 50 ms' }, { label: 'Lookahead', value: '+ 100 ms' }, { label: 'Heard within', value: '≈ 0.15 s', tone: 'good' }],
+      takeaway: 'The scheduler asks whichever pattern is current. That is why you can change code mid-song.',
+      code: ['bass', 'lpf'],
+    },
+  ],
+  quiz: [
+    {
+      q: 'Mara presses Ctrl+Enter in the middle of cycle 12 with a new drum pattern. Where does the new pattern start?',
+      options: [
+        'In the middle of cycle 12, exactly where the song is now',
+        'At the beginning of its own cycle 0',
+        'At the start of cycle 13, after the old pattern finishes',
+        'Wherever the old pattern\'s playhead was stored',
+      ],
+      answer: 0,
+      why: 'The clock keeps running and the next question, about the current slice of time, goes to the new pattern. A pattern has no position of its own, so it answers for that moment.',
+    },
+    {
+      q: 'Imagine a scheduler that asked only every 500 ms, with the same 0.1 s lookahead. What is the longest wait before a change is heard?',
+      options: ['About 0.6 s', 'About 0.15 s', 'About 0.1 s', 'About 0.5 s'],
+      answer: 0,
+      why: 'Worst case, the change lands just after a question: a full interval of waiting (500 ms) plus the lookahead (100 ms). Strudel asks every 50 ms to keep this at 0.15 s.',
+    },
+  ],
+  readMore: [
+    { title: 'Technical manual: REPL', url: 'https://strudel.cc/technical-manual/repl/' },
+    { title: 'Technical manual: Patterns', url: 'https://strudel.cc/technical-manual/patterns/' },
+  ],
+});
