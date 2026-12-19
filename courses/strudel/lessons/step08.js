@@ -124,3 +124,139 @@ window.LESSONS.push({
     { title: 'Audio effects', url: 'https://strudel.cc/learn/effects/' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'effects-run-in-a-fixed-order',
+  step: 8,
+  title: 'You choose the effects, Strudel chooses the order',
+  summary: 'Mara chains three effects on her bass and wonders if their order matters. It does not: Strudel always runs them in its own order, and each effect can be used only once.',
+  code: { js: `
+    note("c2 c3 eb2 g2").s("sawtooth")
+      .pan(0).lpf(800).gain(.8)           // written: pan, lpf, gain. Played: gain, lpf, pan //@a
+      // .gain(.8).lpf(800).pan(0)           the same sound, written the other way round //@b
+      // .lpf(200).distort(3).lpf(2000)      the trap: the second lpf replaces the first //@trap
+  ` },
+  groups: [
+    { id: 'chain', label: 'Strudel\'s order', x: 212, y: 285, w: 566, h: 135, appear: 1 },
+  ],
+  nodes: [
+    { id: 'ca', label: 'Mara writes', sub: '.pan(0).lpf(800).gain(.8)', kind: 'app', icon: 'code', tag: 'REPL', x: 150, y: 110, w: 250 },
+    { id: 'card', label: 'One note\'s settings', sub: '{ gain: 0.8, cutoff: 800, pan: 0 }', kind: 'data', icon: 'tag', tag: 'values', x: 480, y: 110, w: 230, appear: 3 },
+    { id: 'cb', label: 'Other way round', sub: '.gain(.8).lpf(800).pan(0)', kind: 'app', icon: 'code', tag: 'REPL', x: 810, y: 110, w: 250, appear: 2 },
+    { id: 'osc', label: 'Bass', sub: 'sawtooth', kind: 'model', icon: 'wave', tag: 'synth', x: 105, y: 355, w: 150 },
+    { id: 'gain', label: 'gain', sub: '0.8', kind: 'cell', x: 285, y: 355, w: 110, appear: 1 },
+    { id: 'lpf', label: 'lpf', sub: '800 Hz', kind: 'cell', x: 425, y: 355, w: 110, appear: 1 },
+    { id: 'dist', label: 'distort', sub: 'not used', kind: 'cell', x: 565, y: 355, w: 110, appear: 1 },
+    { id: 'pan', label: 'pan', sub: '0 = left', kind: 'cell', x: 705, y: 355, w: 110, appear: 1 },
+    { id: 'out', label: 'Speakers', sub: 'left side', kind: 'infra', icon: 'speaker', tag: 'audio', x: 860, y: 355, w: 150 },
+  ],
+  edges: [
+    { id: 'o-o', from: 'osc', to: 'out', hide: 1 },
+    { id: 's-g', from: 'osc', to: 'gain', appear: 1 },
+    { id: 'g-l', from: 'gain', to: 'lpf', appear: 1 },
+    { id: 'l-d', from: 'lpf', to: 'dist', appear: 1 },
+    { id: 'd-p', from: 'dist', to: 'pan', appear: 1 },
+    { id: 'p-o', from: 'pan', to: 'out', appear: 1 },
+    { id: 'a-g', from: 'ca', to: 'gain', dashed: true, appear: 1, hide: 3 },
+    { id: 'b-g', from: 'cb', to: 'gain', dashed: true, appear: 2, hide: 3 },
+    { id: 'a-c', from: 'ca', to: 'card', appear: 3 },
+    { id: 'b-c', from: 'cb', to: 'card', appear: 3 },
+    { id: 'c-l', from: 'card', to: 'lpf', dashed: true, appear: 3 },
+  ],
+  steps: [
+    {
+      title: 'Three effects, written as they came to mind',
+      text: [
+        'Mara shapes her bass with three <b>effects</b>: <code>.pan(0)</code> sends it to the left speaker, <code>.lpf(800)</code> removes the buzz, <code>.gain(.8)</code> turns it down a little.',
+        'She wrote pan first. Does the sound go through pan first? Would another order sound different?',
+      ],
+      focus: ['ca', 'osc', 'out', 'o-o'],
+      flows: [{ edge: 'o-o', label: 'which order?', tone: 'warn' }],
+      metrics: [{ label: 'Effects', value: '3' }, { label: 'Written order', value: 'pan, lpf, gain', tone: 'info' }],
+      code: 'a',
+    },
+    {
+      title: 'Strudel has its own order',
+      text: [
+        'No. Inside Strudel the effects sit in a fixed row, the <b>signal chain</b>, and every sound walks through it from left to right: gain first, then lpf, and pan near the end.',
+        'Effects she did not ask for, like distort, are skipped.',
+      ],
+      focus: ['osc', 'gain', 'lpf', 'dist', 'pan', 'out', 's-g', 'g-l', 'l-d', 'd-p', 'p-o', 'chain'],
+      flows: [
+        { edge: 's-g', label: 'bass', duration: 0.8, pause: 3.4 },
+        { edge: 'g-l', delay: 0.8, duration: 0.8, pause: 3.4 },
+        { edge: 'l-d', delay: 1.6, duration: 0.8, pause: 3.4 },
+        { edge: 'd-p', delay: 2.4, duration: 0.8, pause: 3.4 },
+        { edge: 'p-o', delay: 3.2, duration: 0.8, pause: 3.4 },
+      ],
+      states: { gain: 'good', lpf: 'good', pan: 'good' },
+      metrics: [{ label: 'Written order', value: 'pan, lpf, gain', tone: 'info' }, { label: 'Played order', value: 'gain, lpf, pan', tone: 'good' }],
+      code: 'a',
+    },
+    {
+      title: 'Written backwards, it sounds the same',
+      text: [
+        'She tries the other way round: <code>.gain(.8).lpf(800).pan(0)</code>. Both lines lead into the same chain, at the same place.',
+        'The two versions are <b>identical</b> to the ear. She can write effects in whatever order reads best.',
+      ],
+      focus: ['ca', 'cb', 'gain', 'lpf', 'pan', 'a-g', 'b-g', 'chain'],
+      flows: [{ edge: 'a-g', label: 'pan, lpf, gain' }, { edge: 'b-g', label: 'gain, lpf, pan', tone: 'info' }],
+      states: { gain: 'good', lpf: 'good', pan: 'good' },
+      metrics: [{ label: 'Version 1', value: 'gain, lpf, pan', tone: 'good' }, { label: 'Version 2', value: 'gain, lpf, pan', tone: 'good' }],
+      takeaway: 'The order you write effects in does not change the sound.',
+      code: ['a', 'b'],
+    },
+    {
+      title: 'Why: each call only fills in a value',
+      text: [
+        '<code>.lpf(800)</code> does not filter anything on the spot. It writes one <b>setting</b> on the note: cutoff = 800. <code>.gain(.8)</code> writes gain = 0.8, and so on.',
+        'Three settings on one card are the same card in any order. The chain reads the card later, in its own order.',
+      ],
+      focus: ['ca', 'cb', 'card', 'a-c', 'b-c', 'c-l', 'lpf'],
+      flows: [{ edge: 'a-c', label: '3 values' }, { edge: 'b-c', label: '3 values', tone: 'info' }, { edge: 'c-l', label: 'cutoff 800', tone: 'good', delay: 1 }],
+      states: { card: 'pulse' },
+      metrics: [{ label: 'Settings on the note', value: '3' }, { label: 'Slots per effect', value: '1', tone: 'info' }],
+      code: ['a', 'b'],
+    },
+    {
+      title: 'The trap: a second lpf replaces the first',
+      text: [
+        'Mara wants to filter, distort, then filter again: <code>.lpf(200).distort(3).lpf(2000)</code>. But the note has only <b>one slot</b> for the cutoff.',
+        'The 2000 overwrites the 200. The chain filters once, at 2000 Hz, and then distorts. Each effect works once per pattern.',
+      ],
+      focus: ['ca', 'card', 'lpf', 'dist', 'a-c', 'c-l', 'chain'],
+      subs: { ca: 'lpf 200, distort 3, lpf 2000', card: '{ cutoff: 2000, distort: 3 }', lpf: '2000 Hz', dist: '3', gain: 'not used', pan: 'not used', out: 'one filter' },
+      flows: [{ edge: 'a-c', label: '200, 2000', tone: 'bad' }, { edge: 'c-l', label: 'cutoff 2000', tone: 'warn', delay: 1 }],
+      states: { lpf: 'bad', dist: 'good', card: 'warn' },
+      metrics: [{ label: '.lpf(200)', value: 'overwritten', tone: 'bad' }, { label: 'Filters applied', value: '1, not 2', tone: 'warn' }],
+      takeaway: 'You pick the effects and their values. Strudel fixes the order, and each effect counts once.',
+      code: 'trap',
+    },
+  ],
+  quiz: [
+    {
+      q: 'Are s("hh*8").pan(1).gain(.5) and s("hh*8").gain(.5).pan(1) different to the ear?',
+      options: [
+        'No: Strudel applies gain before pan in both',
+        'Yes: the first one pans before it turns the volume down',
+        'Yes: only the last effect written is applied',
+      ],
+      answer: 0,
+      why: 'Each call only stores a value on the event. The signal chain then runs in its own fixed order, where gain comes before pan.',
+    },
+    {
+      q: 'Mara writes s("bd*4").gain(.5).gain(1). How loud is the bass drum?',
+      options: [
+        'Gain 1: the second value replaces the first',
+        'Gain 0.5: the first value wins',
+        'Gain 1.5: the two values are added',
+      ],
+      answer: 0,
+      why: 'There is one slot per effect. Calling the same effect twice in a pattern overwrites the earlier value.',
+    },
+  ],
+  readMore: [
+    { title: 'Audio effects', url: 'https://strudel.cc/learn/effects/' },
+    { title: 'Workshop: First Effects', url: 'https://strudel.cc/workshop/first-effects/' },
+  ],
+});
