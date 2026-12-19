@@ -96,3 +96,15 @@ FR_I18N.courseUi["pl"] = {   // Polski
   "land.steps.lede": "Idź po kolei: każdy krok buduje na poprzednim. Każda lekcja zajmuje około czterech minut, a każdą linijkę kodu możesz wkleić na strudel.cc.",
   "land.credit": "Listy lektur prowadzą do: {roadmap} na strudel.cc. Nic nie jest z niej skopiowane. Strudel to wolne oprogramowanie (AGPL-3.0) tworzone przez współtwórców Strudel, port Tidal Cycles. Wstępy do kroków, lekcje i diagramy są oryginalne i nie są firmowane przez projekt Strudel.",
 };
+
+FR_I18N.courseUi["tr"] = {   // Türkçe
+  "site.title": "{site} · Animasyonlu derslerle Strudel",
+  "brand.sub": "Live coding ile müzik, animasyonlu",
+  "roadmap.name": "Strudel dokümantasyonu",
+  "land.kicker": "Strudel · {n} animasyonlu ders",
+  "land.title": "Bir satır yaz, bir beat duy: kodla müzik yap",
+  "land.lede": "Strudel, tarayıcında çalışan ücretsiz bir enstrümandır: pattern'ler yazarsın, onlar da müzik olarak loop'a girer. Döngüler, parantezler, sample'lar, notalar, gamlar, synth'ler, efektler, sinyaller ve pattern numaraları: Mara canlı seti için bir parça kurarken her birinin hareket edişini izle. {steps} adım, hareket eden {n} diyagram ve her dersten sonra kısa bir kontrol.",
+  "land.steps.title": "{n} adım, tek bir kick'ten canlı sete",
+  "land.steps.lede": "Sırayla git: her adım bir öncekinin üstüne kurulur. Her ders yaklaşık dört dakika sürer ve her kod satırı strudel.cc'ye yapıştırılabilir.",
+  "land.credit": "Okuma listeleri strudel.cc'deki {roadmap} sayfalarına bağlantı verir; oradan hiçbir şey kopyalanmadı. Strudel, Strudel katkıcılarının özgür yazılımıdır (AGPL-3.0) ve Tidal Cycles'ın bir port'udur. Adım girişleri, dersler ve diyagramlar özgündür ve Strudel projesi tarafından onaylanmış değildir.",
+};
