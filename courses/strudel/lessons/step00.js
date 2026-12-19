@@ -5,6 +5,7 @@ window.LESSONS.push({
   title: 'Type, play, change, stop',
   summary: 'Mara opens strudel.cc before her live set and learns the whole instrument in two shortcuts: Ctrl+Enter plays or updates the code, Ctrl+. stops it.',
   code: { js: `
+    // s("bd sd")      the first version //@first
     s("bd sd cp hh")   // Ctrl+Enter: play or update. Ctrl+. : stop //@line
   ` },
   nodes: [
@@ -29,18 +30,18 @@ window.LESSONS.push({
       focus: ['mara', 'editor', 'm-e'],
       flows: [{ edge: 'm-e', label: 's("bd sd")' }],
       metrics: [{ label: 'To install', value: 'nothing', tone: 'good' }, { label: 'Set', value: '20 min', tone: 'info' }],
-      code: 'line',
+      code: 'first',
     },
     {
       title: 'Ctrl+Enter: the text becomes a pattern',
       text: [
-        'She presses <b>Ctrl+Enter</b>. Strudel reads the line and builds a <b>pattern</b> from it: a bass drum, then a snare, over and over.',
+        'She presses Ctrl+Enter. Strudel reads the line and builds a <b>pattern</b> from it: a bass drum, then a snare, over and over.',
         'The text is only a recipe. The pattern is the thing that plays.',
       ],
       focus: ['editor', 'pattern', 'e-p'],
       flows: [{ edge: 'e-p', label: 's("bd sd")' }],
       states: { pattern: 'pulse' },
-      code: 'line',
+      code: 'first',
     },
     {
       title: 'The pattern loops by itself',
@@ -51,7 +52,7 @@ window.LESSONS.push({
       focus: ['pattern', 'out', 'p-o'],
       flows: [{ edge: 'p-o', label: 'bd', duration: 1.4 }, { edge: 'p-o', label: 'sd', tone: 'info', delay: 1, duration: 1.4 }],
       metrics: [{ label: 'One cycle', value: '2 s', tone: 'info' }, { label: 'Sounds per cycle', value: '2' }],
-      code: 'line',
+      code: 'first',
     },
     {
       title: 'Change the text while it plays',
