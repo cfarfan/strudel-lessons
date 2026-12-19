@@ -346,7 +346,7 @@ Object.assign(FR_I18N.lessons, {
         ]
       },
       {
-        "title": "Ctrl+Enter 1回に変更1つ",
+        "title": "五手目: Ctrl+Enter 1回に変更1つ",
         "text": [
           "16分の時点で、彼女はメロディに <code>C4:major</code> を試します。すぐにぶつかります。メロディには e が入り、ベースラインには eb があるからです。",
           "変えたのはそれだけなので、直し方は明らかです。Ctrl+Z、Ctrl+Enter で、前のバージョンに戻ります。この習慣が彼女の<b>安全網</b>です。"

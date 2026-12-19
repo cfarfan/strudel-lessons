@@ -183,7 +183,7 @@ Object.assign(FR_I18N.lessons, {
         "flows": [ "_ tippen", null, null, null ]
       },
       {
-        "title": "Eine Änderung pro Ctrl+Enter",
+        "title": "Zug 5: eine Änderung pro Ctrl+Enter",
         "text": [
           "Bei Minute 16 probiert sie <code>C4:major</code> an der Melodie. Es reibt sich sofort: Die Melodie hat jetzt ein e, und die Basslinie hat ein eb.",
           "Weil es ihre einzige Änderung war, ist die Lösung klar: Ctrl+Z, Ctrl+Enter, und die alte Version ist zurück. Diese Gewohnheit ist ihr <b>Sicherheitsnetz</b>."

@@ -178,7 +178,7 @@ Object.assign(FR_I18N.lessons, {
     "flows": ["ketik _",null,null,null]
    },
    {
-    "title": "Satu perubahan per Ctrl+Enter",
+    "title": "Gerakan 5: satu perubahan per Ctrl+Enter",
     "text": [
      "Di menit ke-16 ia mencoba <code>C4:major</code> pada melodi. Langsung bentrok: melodinya kini punya e, dan bass line-nya punya eb.",
      "Karena itu satu-satunya perubahannya, perbaikannya jelas: Ctrl+Z, Ctrl+Enter, dan versi lama kembali. Kebiasaan ini adalah <b>jaring pengaman</b>-nya."

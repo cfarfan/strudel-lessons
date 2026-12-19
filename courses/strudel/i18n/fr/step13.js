@@ -183,7 +183,7 @@ Object.assign(FR_I18N.lessons, {
         "flows": [ "taper _", null, null, null ]
       },
       {
-        "title": "Un changement par Ctrl+Enter",
+        "title": "Geste 5 : un changement par Ctrl+Enter",
         "text": [
           "À la minute 16, elle essaie <code>C4:major</code> sur la mélodie. Ça frotte tout de suite : la mélodie a maintenant un e, et la ligne de basse a un eb.",
           "Comme c'était son seul changement, la correction est évidente : Ctrl+Z, Ctrl+Enter, et l'ancienne version est de retour. Cette habitude est son <b>filet de sécurité</b>."

@@ -346,7 +346,7 @@ Object.assign(FR_I18N.lessons, {
         ]
       },
       {
-        "title": "Jedna zmiana na Ctrl+Enter",
+        "title": "Ruch 5: jedna zmiana na Ctrl+Enter",
         "text": [
           "W 16. minucie próbuje <code>C4:major</code> na melodii. Od razu zgrzyta: melodia ma teraz e, a linia basu ma eb.",
           "To była jej jedyna zmiana, więc naprawa jest oczywista: Ctrl+Z, Ctrl+Enter i stara wersja wraca. Ten nawyk to jej <b>siatka bezpieczeństwa</b>."

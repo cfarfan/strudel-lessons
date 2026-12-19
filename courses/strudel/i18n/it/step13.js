@@ -346,7 +346,7 @@ Object.assign(FR_I18N.lessons, {
         ]
       },
       {
-        "title": "Un cambio per ogni Ctrl+Enter",
+        "title": "Mossa 5: un cambio per ogni Ctrl+Enter",
         "text": [
           "Al minuto 16 prova <code>C4:major</code> sulla melodia. Stride subito: ora la melodia ha un e (mi), e la linea di basso ha un eb (mi bemolle).",
           "Dato che era il suo unico cambio, la soluzione è ovvia: Ctrl+Z, Ctrl+Enter, e torna la versione vecchia. Questa abitudine è la sua <b>rete di sicurezza</b>."

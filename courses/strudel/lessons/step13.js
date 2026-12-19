@@ -231,7 +231,7 @@ window.LESSONS.push({
       code: ['drums', 'keys'],
     },
     {
-      title: 'One change per Ctrl+Enter',
+      title: 'Move 5: one change per Ctrl+Enter',
       text: [
         'At minute 16 she tries <code>C4:major</code> on the melody. It clashes at once: the melody now has an e, and the bass line has an eb.',
         'Because it was her only change, the fix is obvious: Ctrl+Z, Ctrl+Enter, and the old version is back. This habit is her <b>safety net</b>.',

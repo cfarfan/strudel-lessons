@@ -346,7 +346,7 @@ Object.assign(FR_I18N.lessons, {
         ]
       },
       {
-        "title": "Eén verandering per Ctrl+Enter",
+        "title": "Zet 5: één verandering per Ctrl+Enter",
         "text": [
           "Op minuut 16 probeert ze <code>C4:major</code> op de melodie. Het botst meteen: de melodie heeft nu een e, en de baslijn heeft een eb.",
           "Omdat het haar enige verandering was, is de oplossing duidelijk: Ctrl+Z, Ctrl+Enter, en de oude versie is terug. Deze gewoonte is haar <b>vangnet</b>."

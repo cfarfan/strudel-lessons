@@ -346,7 +346,7 @@ Object.assign(FR_I18N.lessons, {
         ]
       },
       {
-        "title": "Mỗi Ctrl+Enter một thay đổi",
+        "title": "Nước đi 5: mỗi Ctrl+Enter một thay đổi",
         "text": [
           "Ở phút thứ 16 cô thử <code>C4:major</code> cho giai điệu. Nó chọi ngay: giờ giai điệu có nốt e, còn câu bass có eb.",
           "Vì đó là thay đổi duy nhất của cô, cách sửa rất rõ: Ctrl+Z, Ctrl+Enter, và phiên bản cũ trở lại. Thói quen này là <b>lưới an toàn</b> của cô."

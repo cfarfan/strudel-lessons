@@ -346,7 +346,7 @@ Object.assign(FR_I18N.lessons, {
         ]
       },
       {
-        "title": "Her Ctrl+Enter'da tek değişiklik",
+        "title": "Hamle 5: her Ctrl+Enter'da tek değişiklik",
         "text": [
           "16. dakikada melodide <code>C4:major</code>'ı deniyor. Hemen çatışıyor: melodide artık bir e var, bas satırında ise bir eb.",
           "Tek değişikliği bu olduğu için çözüm ortada: Ctrl+Z, Ctrl+Enter ve eski sürüm geri gelir. Bu alışkanlık onun <b>güvenlik ağıdır</b>."
