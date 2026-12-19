@@ -133,7 +133,7 @@ window.LESSONS.push({
   title: 'jux plays a changed copy in the other ear',
   summary: 'Mara reverses a four-note line with rev, then uses jux to keep the original in the left speaker and the reversed copy in the right.',
   code: { js: `
-    note("c3 eb3 g3 bb3")   // 4 notes of 0.5 s //@notes
+    note("c3 eb3 g3 bb3")   // 4 notes, 0.5 s apart //@notes
       .s("piano")
       .jux(rev)             // left: as written. right: reversed //@jux
   ` },
@@ -167,19 +167,19 @@ window.LESSONS.push({
     {
       title: 'One line, the same in both ears',
       text: [
-        'Mara plays four notes of a C minor 7 chord, one after the other: c3, eb3, g3, bb3. Each lasts 0.5 s.',
+        'Mara plays four notes of a C minor 7 chord, one after the other: c3, eb3, g3, bb3. One starts every 0.5 s.',
         'Both speakers get exactly the same sound, so the line sits in the middle. That is called <b>mono</b>, and for 20 minutes it sounds flat.',
       ],
       focus: ['pat', 'g1', 'a0', 'a1', 'a2', 'a3', 'p-a'],
       flows: [{ edge: 'p-a' }],
-      metrics: [{ label: 'Notes per cycle', value: '4', tone: 'info' }, { label: 'One note', value: '0.5 s' }],
+      metrics: [{ label: 'Notes per cycle', value: '4', tone: 'info' }, { label: 'One every', value: '0.5 s' }],
       code: 'notes',
     },
     {
       title: '.rev() plays each cycle backwards',
       text: [
         'First tool: <b>rev</b>, short for reverse. With <code>.rev()</code> every cycle is played from its end to its start.',
-        'c3 eb3 g3 bb3 becomes bb3 g3 eb3 c3. Still 4 notes of 0.5 s in the same 2 seconds. Only the order inside the cycle flips.',
+        'c3 eb3 g3 bb3 becomes bb3 g3 eb3 c3. Still 4 notes, 0.5 s apart, in the same 2 seconds. Only the order inside the cycle flips.',
       ],
       focus: ['fn', 'g2', 'b0', 'b1', 'b2', 'b3', 'p-f', 'f-b'],
       flows: [{ edge: 'p-f', label: 'c3 eb3 g3 bb3' }, { edge: 'f-b', tone: 'good', delay: 0.9 }],
@@ -214,7 +214,7 @@ window.LESSONS.push({
       title: 'jux takes a function, not a result',
       text: [
         'Notice she wrote <code>rev</code> without parentheses. She hands jux the function itself, and jux decides where to use it: on the right-hand copy only.',
-        'Passing a function to another function like this is called a <b>function argument</b>. The next lesson uses the same trick with your own small functions.',
+        'A function handed to another function like this is called a <b>callback</b>. The next lesson uses the same trick with your own small functions.',
       ],
       focus: ['rule', 'fn', 'spkL', 'spkR', 'pat', 'g1', 'g2', 'a0', 'a1', 'a2', 'a3', 'b0', 'b1', 'b2', 'b3'],
       states: { fn: 'good', spkL: 'good', spkR: 'good', pat: 'good' },
@@ -253,7 +253,7 @@ window.LESSONS.push({
   title: 'off adds a late, changed copy',
   summary: 'Mara gives a four-note line an echo that arrives 0.25 s later and 7 semitones higher, with one call to off.',
   code: { js: `
-    note("c3 eb3 g3 bb3"         // 4 notes of 0.5 s //@notes
+    note("c3 eb3 g3 bb3"         // 4 notes, 0.5 s apart //@notes
       .off(1/8, x => x.add(7))   // copy: 0.25 s late, +7 //@off
     ).s("piano")
   ` },
@@ -343,7 +343,7 @@ window.LESSONS.push({
       ],
       focus: ['rule', 'fn'],
       states: { fn: 'good', pat: 'good', out: 'good' },
-      takeaway: 'off(time, x => …): time is the delay in cycles, the function is the change to the copy.',
+      takeaway: 'off(time, x =&gt; …): time is the delay in cycles, the function is the change to the copy.',
       code: 'off',
     },
   ],

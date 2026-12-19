@@ -36,7 +36,7 @@ window.LESSONS.push({
     {
       title: 'Question: what happens from cycle 0 to 1?',
       text: [
-        'Ask the pattern about the first cycle. It answers with three events. Strudel calls an event a <b>hap</b>, short for "happening".',
+        'Ask the pattern about the first cycle. It answers with three events. Strudel calls an event a <b>hap</b>.',
         'c3 fills the first half of the cycle. The brackets squeeze eb3 and g3 into the second half, a quarter each. In seconds: c3 lasts 1 s, the other two 0.5 s each.',
       ],
       focus: ['sched', 'pat', 'q', 'ans', 'g1', 'h0', 'h1', 'h2'],

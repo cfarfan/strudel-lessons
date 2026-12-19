@@ -169,7 +169,7 @@ window.LESSONS.push({
       title: 'Every note is a flat block',
       text: [
         'Mara\'s sawtooth bass plays four notes of 0.5 s. Each one switches on at full loudness and, 0.5 s later, switches off. It sounds stiff, like a buzzer.',
-        'She wants each note to have a shape of its own: a <b>start, a middle and an end</b>.',
+        'She wants each note to have a <b>shape</b> of its own: a start, a middle and an end.',
       ],
       focus: ['osc', 'out', 'o-o'],
       flows: [{ edge: 'o-o', label: 'on / off', count: 4, duration: 1.6 }],
