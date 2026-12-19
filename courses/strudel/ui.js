@@ -48,3 +48,15 @@ FR_I18N.courseUi["de"] = {   // Deutsch
   "land.steps.lede": "Geh der Reihe nach vor: Jeder Schritt baut auf dem vorigen auf. Jede Lektion dauert etwa vier Minuten, und jede Zeile Code lässt sich in strudel.cc einfügen.",
   "land.credit": "Die Leselisten verlinken auf die {roadmap} auf strudel.cc; nichts wurde von dort kopiert. Strudel ist freie Software (AGPL-3.0) der Strudel-Mitwirkenden, eine Portierung von Tidal Cycles. Schritt-Einleitungen, Lektionen und Diagramme sind eigenständig und nicht vom Strudel-Projekt unterstützt.",
 };
+
+FR_I18N.courseUi["fr"] = {   // Français
+  "site.title": "{site} · Strudel, en leçons animées",
+  "brand.sub": "Live coding musical, animé",
+  "roadmap.name": "Documentation de Strudel",
+  "land.kicker": "Strudel · {n} leçons animées",
+  "land.title": "Tapez une ligne, entendez un beat : faites de la musique avec du code",
+  "land.lede": "Strudel est un instrument gratuit qui tourne dans votre navigateur : vous tapez des patterns et ils bouclent en musique. Cycles, crochets, samples, notes, gammes, synthés, effets, signaux et astuces de patterns : regardez chacun bouger pendant que Mara construit un morceau pour son set live. {steps} étapes, {n} schémas qui bougent et une vérification rapide après chaque leçon.",
+  "land.steps.title": "{n} étapes, d'un seul kick à un set live",
+  "land.steps.lede": "Suivez l'ordre : chaque étape s'appuie sur la précédente. Chaque leçon prend environ quatre minutes, et chaque ligne de code peut être collée dans strudel.cc.",
+  "land.credit": "Les listes de lecture renvoient à la {roadmap} sur strudel.cc ; rien n'en est copié. Strudel est un logiciel libre (AGPL-3.0) des contributeurs de Strudel, un portage de Tidal Cycles. Les introductions des étapes, les leçons et les schémas sont originaux et ne sont pas approuvés par le projet Strudel.",
+};
