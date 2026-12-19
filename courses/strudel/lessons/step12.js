@@ -247,3 +247,139 @@ window.LESSONS.push({
     { title: 'Technical manual: Patterns', url: 'https://strudel.cc/technical-manual/patterns/' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'controls-merge-into-one-event',
+  step: 12,
+  title: 'Every chained call adds a field to the event',
+  summary: 'Mara looks inside one hap of her bass line and finds a small labelled list: each call in the chain wrote one entry, and the audio engine reads them all.',
+  code: { js: `
+    note("c2 c3 eb2 g2")   // 4 haps, each with a note //@note
+      .s("sawtooth")       // adds s to every hap //@s
+      .lpf(800)            // adds cutoff to every hap //@lpf
+    // s("bd*4").n("0 1")  → 4 hits, n = 0 0 1 1 //@struct
+  ` },
+  groups: [
+    { id: 'g1', label: 'first hap: 0 s to 0.5 s', x: 345, y: 86, w: 270, h: 404, hide: 4 },
+  ],
+  nodes: [
+    { id: 'cNote', label: 'note', sub: 'note("c2 c3 eb2 g2")', kind: 'service', icon: 'zap', tag: 'control', x: 135, y: 150, w: 220, hide: 4 },
+    { id: 'cS', label: 's', sub: '.s("sawtooth")', kind: 'service', icon: 'zap', tag: 'control', x: 135, y: 290, w: 220, appear: 1, hide: 4 },
+    { id: 'cLpf', label: 'lpf', sub: '.lpf(800)', kind: 'service', icon: 'zap', tag: 'control', x: 135, y: 430, w: 220, appear: 2, hide: 4 },
+    { id: 'fNote', label: 'note: c2', kind: 'cell', x: 480, y: 150, w: 220, hide: 4 },
+    { id: 'fS', label: 's: sawtooth', kind: 'cell', x: 480, y: 290, w: 220, appear: 1, hide: 4 },
+    { id: 'fLpf', label: 'cutoff: 800', kind: 'cell', x: 480, y: 430, w: 220, appear: 2, hide: 4 },
+    { id: 'eng', label: 'Audio engine', sub: 'reads every field', kind: 'infra', icon: 'speaker', tag: 'audio', x: 845, y: 290, w: 190, appear: 3, hide: 4 },
+    { id: 'a0', label: 'bd', sub: '0 s', kind: 'cell', x: 135, y: 120, w: 190, appear: 4 },
+    { id: 'a1', label: 'bd', sub: '0.5 s', kind: 'cell', x: 365, y: 120, w: 190, appear: 4 },
+    { id: 'a2', label: 'bd', sub: '1 s', kind: 'cell', x: 595, y: 120, w: 190, appear: 4 },
+    { id: 'a3', label: 'bd', sub: '1.5 s', kind: 'cell', x: 825, y: 120, w: 190, appear: 4 },
+    { id: 'b0', label: 'n: 0', sub: 'first half of the cycle', kind: 'cell', x: 250, y: 270, w: 420, appear: 4 },
+    { id: 'b1', label: 'n: 1', sub: 'second half of the cycle', kind: 'cell', x: 710, y: 270, w: 420, appear: 4 },
+    { id: 'c0', label: 's: bd, n: 0', kind: 'cell', x: 135, y: 420, w: 190, appear: 4 },
+    { id: 'c1', label: 's: bd, n: 0', kind: 'cell', x: 365, y: 420, w: 190, appear: 4 },
+    { id: 'c2', label: 's: bd, n: 1', kind: 'cell', x: 595, y: 420, w: 190, appear: 4 },
+    { id: 'c3', label: 's: bd, n: 1', kind: 'cell', x: 825, y: 420, w: 190, appear: 4 },
+  ],
+  edges: [
+    { id: 'n-f', from: 'cNote', to: 'fNote', label: 'writes', hide: 4 },
+    { id: 's-f', from: 'cS', to: 'fS', label: 'adds', appear: 1, hide: 4 },
+    { id: 'l-f', from: 'cLpf', to: 'fLpf', label: 'adds', appear: 2, hide: 4 },
+    { id: 'f-e', from: 'fS', to: 'eng', label: 'one object', appear: 3, hide: 4 },
+    { id: 'b0-c0', from: 'b0', to: 'c0', appear: 4 },
+    { id: 'b0-c1', from: 'b0', to: 'c1', appear: 4 },
+    { id: 'b1-c2', from: 'b1', to: 'c2', appear: 4 },
+    { id: 'b1-c3', from: 'b1', to: 'c3', appear: 4 },
+  ],
+  steps: [
+    {
+      title: 'What is inside a hap?',
+      text: [
+        'A pattern answers with haps, and each hap has a time span and a <b>value</b>. Mara looks at the value of the first hap of her bass line.',
+        'After <code>note("c2 c3 eb2 g2")</code> alone, the cycle has 4 haps of 0.5 s. The value of the first is a list with a single labelled entry: note is c2.',
+      ],
+      focus: ['cNote', 'fNote', 'n-f', 'g1'],
+      flows: [{ edge: 'n-f' }],
+      metrics: [{ label: 'Haps per cycle', value: '4', tone: 'info' }, { label: 'Fields in each', value: '1' }],
+      code: 'note',
+    },
+    {
+      title: '.s("sawtooth") adds a second field',
+      text: [
+        'The next call in the chain changes no timing and no notes. It adds one more entry to every hap: s is sawtooth.',
+        'Functions like note, s and lpf are called <b>controls</b>. Each control writes one named field into the value of the hap.',
+      ],
+      focus: ['cS', 'fS', 's-f', 'g1', 'fNote'],
+      flows: [{ edge: 's-f' }],
+      states: { fS: 'good' },
+      metrics: [{ label: 'Haps per cycle', value: '4', tone: 'info' }, { label: 'Fields in each', value: '2', tone: 'good' }],
+      code: 's',
+    },
+    {
+      title: '.lpf(800) adds a third',
+      text: [
+        'The filter call does the same. One detail: lpf stores its number under the field name <b>cutoff</b>, the cutoff frequency of the filter.',
+        'The first hap now holds three entries. The other three haps look the same, with c3, eb2 and g2 as their note.',
+      ],
+      focus: ['cLpf', 'fLpf', 'l-f', 'g1', 'fNote', 'fS'],
+      flows: [{ edge: 'l-f' }],
+      states: { fLpf: 'good' },
+      callout: { node: 'fLpf', text: '{ note: \'c2\', s: \'sawtooth\', cutoff: 800 }', below: true },
+      metrics: [{ label: 'Haps per cycle', value: '4', tone: 'info' }, { label: 'Fields in each', value: '3', tone: 'good' }],
+      code: 'lpf',
+    },
+    {
+      title: 'The audio engine reads the fields',
+      text: [
+        'When the hap is due, the scheduler hands this object to the <b>audio engine</b>. It reads s to pick the sound, note for the pitch, cutoff for the filter.',
+        'The engine looks fields up by name. That is why the order of effect calls in your code does not matter: the result is the same object.',
+      ],
+      focus: ['eng', 'f-e', 'g1', 'fNote', 'fS', 'fLpf'],
+      flows: [{ edge: 'f-e', tone: 'good' }],
+      states: { eng: 'good' },
+      takeaway: 'A chain of controls builds one object per hap. The audio engine reads it.',
+      code: ['note', 's', 'lpf'],
+    },
+    {
+      title: 'The first pattern sets the rhythm',
+      text: [
+        'What if two controls have different rhythms? In <code>s("bd*4").n("0 1")</code> the first has 4 events, the second 2.',
+        'The <b>structure</b>, meaning when things happen, comes from the first pattern. The later one only adds its value to each hit that falls inside it: 4 hits, with n 0, 0, 1, 1.',
+      ],
+      focus: ['a0', 'a1', 'a2', 'a3', 'b0', 'b1', 'c0', 'c1', 'c2', 'c3', 'b0-c0', 'b0-c1', 'b1-c2', 'b1-c3'],
+      flows: [{ edge: 'b0-c0', label: 'n: 0' }, { edge: 'b0-c1', delay: 0 }, { edge: 'b1-c2', label: 'n: 1', tone: 'info', delay: 1 }, { edge: 'b1-c3', tone: 'info', delay: 1 }],
+      states: { c0: 'good', c1: 'good', c2: 'good', c3: 'good' },
+      metrics: [{ label: 's("bd*4")', value: '4 events' }, { label: 'n("0 1")', value: '2 events' }, { label: 'Result', value: '4 hits', tone: 'good' }],
+      takeaway: 'Rhythm from the first pattern, extra fields from the rest.',
+      code: 'struct',
+    },
+  ],
+  quiz: [
+    {
+      q: 'Mara plays s("hh*4").gain("1 0.5"). What does she hear in one cycle?',
+      options: [
+        '4 hats: two at gain 1, then two at gain 0.5',
+        '2 hats: one at gain 1, one at gain 0.5',
+        '4 hats, alternating gain 1 and 0.5',
+        '6 hats: 4 from s and 2 from gain',
+      ],
+      answer: 0,
+      why: 'The rhythm comes from the first pattern: 4 hats. gain only adds a field to each. The hats in the first half of the cycle get 1, those in the second half get 0.5.',
+    },
+    {
+      q: 'What is the value of the hap that s("bd").room(0.5) produces?',
+      options: [
+        '{ s: \'bd\', room: 0.5 }',
+        'Two haps: { s: \'bd\' } and { room: 0.5 }',
+        'An audio file with reverb already mixed in',
+        '{ s: \'bd\' } only: effects are not stored in the hap',
+      ],
+      answer: 0,
+      why: 'Every control in the chain adds one named field to the same object. The sound is made later, when the audio engine reads that object.',
+    },
+  ],
+  readMore: [
+    { title: 'Technical manual: REPL', url: 'https://strudel.cc/technical-manual/repl/' },
+    { title: 'Strudel vs Tidal', url: 'https://strudel.cc/learn/strudel-vs-tidal/' },
+  ],
+});
