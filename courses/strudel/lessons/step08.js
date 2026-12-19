@@ -6,8 +6,8 @@ window.LESSONS.push({
   summary: 'Mara\'s sawtooth bass is too buzzy. One number, the cutoff of a low-pass filter, decides how much of the high end gets through: from muffled to bright.',
   code: { js: `
     note("c2 c3 eb2 g2").s("sawtooth")   // the buzzy bass //@bass
-      .lpf(800)                          // keep what is below 800 Hz //@lpf
-      // .lpf("<400 2000>")                 one cutoff per cycle: dark, then bright //@pattern
+      .lpf(800)             // keep what is below 800 Hz //@lpf
+      // .lpf("<400 2000>")    one cutoff per cycle //@pattern
   ` },
   groups: [
     { id: 'spec', label: 'what is in the sound, from low to high (Hz)', x: 15, y: 275, w: 930, h: 135 },
@@ -132,9 +132,9 @@ window.LESSONS.push({
   summary: 'Mara chains three effects on her bass and wonders if their order matters. It does not: Strudel always runs them in its own order, and each effect can be used only once.',
   code: { js: `
     note("c2 c3 eb2 g2").s("sawtooth")
-      .pan(0).lpf(800).gain(.8)           // written: pan, lpf, gain. Played: gain, lpf, pan //@a
-      // .gain(.8).lpf(800).pan(0)           the same sound, written the other way round //@b
-      // .lpf(200).distort(3).lpf(2000)      the trap: the second lpf replaces the first //@trap
+      .pan(0).lpf(800).gain(.8)   // played: gain, lpf, pan //@a
+      // .gain(.8).lpf(800).pan(0)   the same sound //@b
+      // .lpf(200).distort(3).lpf(2000)  trap: 2nd lpf wins //@trap
   ` },
   groups: [
     { id: 'chain', label: 'Strudel\'s order', x: 212, y: 285, w: 566, h: 135, appear: 1 },

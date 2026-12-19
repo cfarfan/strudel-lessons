@@ -128,9 +128,9 @@ window.LESSONS.push({
   summary: 'Mara puts a sine on her bass filter and hears nothing. Two small functions aim the signal: range gives it useful numbers, slow stretches one sweep over 8 seconds.',
   code: { js: `
     note("c2 c3 eb2 g2").s("sawtooth")
-      .lpf(sine                 // a signal: it moves between 0 and 1 //@sine
-        .range(400, 2000)       // how far: from 400 Hz to 2000 Hz //@range
-        .slow(4))               // how long: one sweep = 4 cycles = 8 s //@slow
+      .lpf(sine             // a signal: it moves between 0 and 1 //@sine
+        .range(400, 2000)   // how far: from 400 Hz to 2000 Hz //@range
+        .slow(4))           // how long: one sweep = 4 cycles = 8 s //@slow
   ` },
   groups: [
     { id: 'sweep', label: 'one sweep of the sine, read at four moments', x: 25, y: 365, w: 890, h: 130, appear: 2 },

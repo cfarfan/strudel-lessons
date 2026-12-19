@@ -5,10 +5,10 @@ window.LESSONS.push({
   title: 'Count steps in a scale and no note is wrong',
   summary: 'Mara guesses note numbers for her melody and one clashes with the bass. Counting positions in a scale instead means every number she types fits the key.',
   code: { js: `
-    // note("60 62 64 67")   guessing: 64 is e4, outside C minor //@guess
-    n("0 2 4 7")             // positions in the scale, counted from 0 //@n
-      .scale("C4:minor")     // the scale: c d eb f g ab bb //@scale
-      .s("piano")            // played on a piano //@piano
+    // note("60 62 64 67")  guessing: 64 is e4, outside C minor //@guess
+    n("0 2 4 7")          // positions in the scale, from 0 //@n
+      .scale("C4:minor")  // the scale: c d eb f g ab bb //@scale
+      .s("piano")         // played on a piano //@piano
   ` },
   groups: [
     { id: 'row', label: 'the scale, position by position', x: 40, y: 270, w: 880, h: 135, appear: 1 },
@@ -141,10 +141,10 @@ window.LESSONS.push({
   title: 'Name the chord, Strudel finds the notes',
   summary: 'Mara wants piano chords under her melody. Typing every note by hand works, but two chord names and one function give her the same thing with smooth changes.',
   code: { js: `
-    // note("[c3,eb3,g3]")   a chord by hand: three notes at once //@hand
-    chord("<Cm7 Fm7>")       // chord names, one per cycle //@names
-      .voicing()             // names become notes, kept close together //@voicing
-      .s("piano")            // played on a piano //@piano
+    // note("[c3,eb3,g3]")  a chord by hand: three notes at once //@hand
+    chord("<Cm7 Fm7>")    // chord names, one per cycle //@names
+      .voicing()          // names become notes, kept close //@voicing
+      .s("piano")         // played on a piano //@piano
   ` },
   groups: [
     { id: 'g1', label: 'cycle 1 · Cm7', x: 300, y: 170, w: 160, h: 330, appear: 1 },

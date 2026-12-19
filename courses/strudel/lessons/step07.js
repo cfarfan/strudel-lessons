@@ -5,9 +5,9 @@ window.LESSONS.push({
   title: 'The wave\'s shape is the sound\'s color',
   summary: 'Mara\'s bass plays without any sample. A synth draws a wave live, and choosing among four wave shapes takes the bass from soft to bright.',
   code: { js: `
-    note("c2 c3 eb2 g2")                       // no sound named: a triangle wave //@note
-      // .s("<sine triangle square sawtooth>")    audition: one shape per cycle //@audition
-      .s("sawtooth")                           // Mara's pick: the brightest //@saw
+    note("c2 c3 eb2 g2")   // no sound named: a triangle wave //@note
+      // .s("<sine triangle square sawtooth>")  one per cycle //@audition
+      .s("sawtooth")       // Mara's pick: the brightest //@saw
   ` },
   groups: [
     { id: 'shapes', label: 'wave shapes', x: 40, y: 285, w: 880, h: 135, appear: 2 },
@@ -144,7 +144,8 @@ window.LESSONS.push({
       .decay(.1)      // 0.1 s to fall to the sustain level //@d
       .sustain(.5)    // a level, not a time: half loudness //@s
       .release(.2)    // 0.2 s to fade after the note ends //@r
-    // short form: .adsr(".1:.1:.5:.2")   pluck: .adsr("0:.1:0:.1")   pad: .adsr(".3:.1:.8:1") //@short
+    // short form: .adsr(".1:.1:.5:.2") //@short
+    // pluck: .adsr("0:.1:0:.1")   pad: .adsr(".3:.1:.8:1") //@short
   ` },
   groups: [
     { id: 'life', label: 'while the note lasts: 0.5 s', x: 45, y: 265, w: 630, h: 135, appear: 1 },
