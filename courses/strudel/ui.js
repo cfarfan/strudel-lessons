@@ -132,3 +132,15 @@ FR_I18N.courseUi["vi"] = {   // Tiếng Việt
   "land.steps.lede": "Đi theo thứ tự: mỗi bước dựa trên bước trước. Mỗi bài học mất khoảng bốn phút, và dòng code nào cũng dán được vào strudel.cc.",
   "land.credit": "Các danh sách đọc thêm dẫn tới {roadmap} tại strudel.cc; không có gì được sao chép từ đó. Strudel là phần mềm tự do (AGPL-3.0) của những người đóng góp cho Strudel, một bản port của Tidal Cycles. Phần giới thiệu các bước, bài học và sơ đồ là nguyên bản và không được dự án Strudel bảo trợ.",
 };
+
+FR_I18N.courseUi["uk"] = {   // Українська
+  "site.title": "{site} · Strudel в анімованих уроках",
+  "brand.sub": "Лайвкодинг музики, анімовано",
+  "roadmap.name": "Документація Strudel",
+  "land.kicker": "Strudel · {n} анімованих уроків",
+  "land.title": "Напиши рядок, почуй біт: роби музику кодом",
+  "land.lede": "Strudel — це безплатний інструмент, що працює у твоєму браузері: ти пишеш патерни, і вони грають по колу як музика. Цикли, дужки, семпли, ноти, гами, синти, ефекти, сигнали й трюки з патернами: дивись, як рухається кожен із них, поки Mara будує трек для свого живого сету. Кроків: {steps}, рухомих діаграм: {n}, і швидка перевірка після кожного уроку.",
+  "land.steps.title": "Кроків: {n}, від одного кіка до живого сету",
+  "land.steps.lede": "Іди по порядку: кожен крок спирається на попередній. Кожен урок займає приблизно чотири хвилини, і кожен рядок коду можна вставити на strudel.cc.",
+  "land.credit": "Списки для читання ведуть на сторінки ресурсу «{roadmap}» на strudel.cc; звідти нічого не скопійовано. Strudel — це вільне програмне забезпечення (AGPL-3.0) від учасників проєкту Strudel, порт Tidal Cycles. Вступи до кроків, уроки й діаграми оригінальні й не схвалені проєктом Strudel.",
+};
