@@ -246,3 +246,128 @@ window.LESSONS.push({
     { title: 'Time modifiers', url: 'https://strudel.cc/learn/time-modifiers/' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'off-adds-a-shifted-copy',
+  step: 10,
+  title: 'off adds a late, changed copy',
+  summary: 'Mara gives a four-note line an echo that arrives 0.25 s later and 7 semitones higher, with one call to off.',
+  code: { js: `
+    note("c3 eb3 g3 bb3"         // 4 notes of 0.5 s //@notes
+      .off(1/8, x => x.add(7))   // copy: 0.25 s late, +7 //@off
+    ).s("piano")
+  ` },
+  groups: [
+    { id: 'g1', label: 'the line: one cycle = 2 s', x: 268, y: 96, w: 454, h: 104 },
+    { id: 'g2', label: 'the copy: 0.25 s later', x: 323, y: 336, w: 454, h: 104, appear: 1 },
+  ],
+  nodes: [
+    { id: 'pat', label: 'Pattern', sub: '"c3 eb3 g3 bb3"', kind: 'data', icon: 'list', x: 110, y: 150, w: 180 },
+    { id: 'fn', label: 'Function', sub: '.off(1/8, …)', kind: 'service', icon: 'zap', tag: 'function', x: 110, y: 390, w: 180, appear: 1 },
+    { id: 'a0', label: 'c3', sub: '0 s', kind: 'cell', x: 330, y: 150, w: 90 },
+    { id: 'a1', label: 'eb3', sub: '0.5 s', kind: 'cell', x: 440, y: 150, w: 90 },
+    { id: 'a2', label: 'g3', sub: '1 s', kind: 'cell', x: 550, y: 150, w: 90 },
+    { id: 'a3', label: 'bb3', sub: '1.5 s', kind: 'cell', x: 660, y: 150, w: 90 },
+    { id: 'c0', label: 'c3', sub: '0.25 s', kind: 'cell', x: 385, y: 390, w: 90, appear: 1, hide: 2 },
+    { id: 'c1', label: 'eb3', sub: '0.75 s', kind: 'cell', x: 495, y: 390, w: 90, appear: 1, hide: 2 },
+    { id: 'c2', label: 'g3', sub: '1.25 s', kind: 'cell', x: 605, y: 390, w: 90, appear: 1, hide: 2 },
+    { id: 'c3', label: 'bb3', sub: '1.75 s', kind: 'cell', x: 715, y: 390, w: 90, appear: 1, hide: 2 },
+    { id: 'd0', label: 'g3', sub: '0.25 s', kind: 'cell', x: 385, y: 390, w: 90, appear: 2 },
+    { id: 'd1', label: 'bb3', sub: '0.75 s', kind: 'cell', x: 495, y: 390, w: 90, appear: 2 },
+    { id: 'd2', label: 'd4', sub: '1.25 s', kind: 'cell', x: 605, y: 390, w: 90, appear: 2 },
+    { id: 'd3', label: 'f4', sub: '1.75 s', kind: 'cell', x: 715, y: 390, w: 90, appear: 2 },
+    { id: 'out', label: 'Speakers', sub: 'line + copy', kind: 'infra', icon: 'speaker', tag: 'audio', x: 860, y: 270, w: 160, appear: 3 },
+    { id: 'rule', label: '.off(how late, what to do to the copy)', sub: '.off(1/4, x => x.add(12)): 0.5 s later, one octave up', kind: 'note', x: 480, y: 268, w: 400, appear: 4 },
+  ],
+  edges: [
+    { id: 'p-a', from: 'pat', to: 'a0' },
+    { id: 'p-f', from: 'pat', to: 'fn', label: 'a copy', appear: 1 },
+    { id: 'f-c', from: 'fn', to: 'c0', appear: 1, hide: 2 },
+    { id: 'f-d', from: 'fn', to: 'd0', appear: 2 },
+    { id: 'a-o', from: 'a3', to: 'out', appear: 3 },
+    { id: 'd-o', from: 'd3', to: 'out', appear: 3 },
+  ],
+  steps: [
+    {
+      title: 'A line that needs an answer',
+      text: [
+        'Mara\'s line is four notes, c3 eb3 g3 bb3, one every 0.5 s. It is correct and a little bare.',
+        'She wants an <b>echo</b>: each note answered a moment later by a second note. Typing a second pattern by hand would work, but there is a shorter way.',
+      ],
+      focus: ['pat', 'g1', 'a0', 'a1', 'a2', 'a3', 'p-a'],
+      flows: [{ edge: 'p-a' }],
+      metrics: [{ label: 'Notes per cycle', value: '4', tone: 'info' }, { label: 'One every', value: '0.5 s' }],
+      code: 'notes',
+    },
+    {
+      title: 'off: a copy, shifted later',
+      text: [
+        '<b>off</b> copies the pattern, moves the copy later in time, and plays it on top of the original.',
+        'Its first argument says how late, in cycles. 1/8 of a 2 s cycle is 0.25 s, so the copy of c3 starts at 0.25 s, the copy of eb3 at 0.75 s, and so on.',
+      ],
+      focus: ['fn', 'g2', 'c0', 'c1', 'c2', 'c3', 'p-f', 'f-c'],
+      flows: [{ edge: 'p-f', label: 'c3 eb3 g3 bb3' }, { edge: 'f-c', tone: 'info', delay: 0.9 }],
+      metrics: [{ label: 'Shift', value: '1/8 cycle', tone: 'info' }, { label: 'In seconds', value: '0.25 s' }],
+      code: 'off',
+    },
+    {
+      title: 'x => … says what to do to the copy',
+      text: [
+        'The second argument is a small function. <code>x =&gt; x.add(7)</code> reads: call the copy x, and give back x with 7 added. This short form is an <b>arrow function</b>.',
+        'Adding 7 to a note moves it 7 semitones up. The copy becomes g3 bb3 d4 f4.',
+      ],
+      focus: ['fn', 'g2', 'd0', 'd1', 'd2', 'd3', 'f-d'],
+      flows: [{ edge: 'f-d', label: '+7', tone: 'good' }],
+      subs: { fn: '.off(1/8, x => x.add(7))' },
+      metrics: [{ label: 'c3 + 7', value: 'g3', tone: 'good' }, { label: 'eb3 + 7', value: 'bb3' }, { label: 'g3 + 7', value: 'd4' }, { label: 'bb3 + 7', value: 'f4' }],
+      code: 'off',
+    },
+    {
+      title: 'Line and copy play together',
+      text: [
+        'The speakers get both layers. The copy lands exactly between the notes of the line, so a new note starts every 0.25 s: c3, g3, eb3, bb3, g3, d4, bb3, f4.',
+        'Two lines that fit into each other\'s gaps like this <b>interlock</b>. Mara typed four notes and hears eight.',
+      ],
+      focus: ['out', 'g1', 'g2', 'a0', 'a1', 'a2', 'a3', 'd0', 'd1', 'd2', 'd3', 'a-o', 'd-o'],
+      flows: [{ edge: 'a-o', label: 'the line' }, { edge: 'd-o', label: 'the copy', tone: 'good', delay: 0.4 }],
+      states: { out: 'good' },
+      metrics: [{ label: 'Notes typed', value: '4' }, { label: 'Notes heard per cycle', value: '8', tone: 'good' }],
+      takeaway: 'off = the pattern, plus a copy that is late and changed.',
+      code: ['notes', 'off'],
+    },
+    {
+      title: 'Two knobs: how late, and what change',
+      text: [
+        'Both arguments are yours to change. <code>.off(1/4, x =&gt; x.add(12))</code> answers 0.5 s later and one octave up.',
+        'The function can do anything a pattern can do. That makes off a general <b>layering tool</b>: one line of code, two voices.',
+      ],
+      focus: ['rule', 'fn'],
+      states: { fn: 'good', pat: 'good', out: 'good' },
+      takeaway: 'off(time, x => …): time is the delay in cycles, the function is the change to the copy.',
+      code: 'off',
+    },
+  ],
+  quiz: [
+    {
+      q: 'Mara plays note("c3 g3".off(1/4, x => x.add(12))). When does the copy of the first note start, and what note is it?',
+      options: ['At 0.5 s, c4', 'At 0.25 s, c4', 'At 0.5 s, g3', 'At 0 s, c4'],
+      answer: 0,
+      why: 'The first argument is the delay in cycles: 1/4 of 2 s is 0.5 s. The function adds 12 semitones, one octave: c3 becomes c4.',
+    },
+    {
+      q: 'In .off(1/8, x => x.add(7)), what is x?',
+      options: [
+        'The copy of the pattern that off is about to shift',
+        'The number 7',
+        'The delay, 1/8 of a cycle',
+        'The speakers',
+      ],
+      answer: 0,
+      why: 'off hands a copy of the pattern to your function. x is just the name you give that copy; what the function returns is what gets played late.',
+    },
+  ],
+  readMore: [
+    { title: 'Workshop: Pattern Effects', url: 'https://strudel.cc/workshop/pattern-effects/' },
+    { title: 'Accumulation modifiers', url: 'https://strudel.cc/learn/accumulation/' },
+  ],
+});
