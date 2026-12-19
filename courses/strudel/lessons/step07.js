@@ -132,3 +132,144 @@ window.LESSONS.push({
     { title: 'Synths', url: 'https://strudel.cc/learn/synths/' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'adsr-shapes-each-note',
+  step: 7,
+  title: 'Four numbers shape each note\'s loudness',
+  summary: 'Mara\'s sawtooth bass switches on and off like a light. An envelope of four numbers, attack, decay, sustain and release, turns the same wave into a pluck or a pad.',
+  code: { js: `
+    note("c2 c3 eb2 g2").s("sawtooth")
+      .attack(.1)     // 0.1 s to rise to full loudness //@a
+      .decay(.1)      // 0.1 s to fall to the sustain level //@d
+      .sustain(.5)    // a level, not a time: half loudness //@s
+      .release(.2)    // 0.2 s to fade after the note ends //@r
+    // short form: .adsr(".1:.1:.5:.2")   pluck: .adsr("0:.1:0:.1")   pad: .adsr(".3:.1:.8:1") //@short
+  ` },
+  groups: [
+    { id: 'life', label: 'while the note lasts: 0.5 s', x: 45, y: 265, w: 630, h: 135, appear: 1 },
+  ],
+  nodes: [
+    { id: 'osc', label: 'Sawtooth', sub: 'bass notes of 0.5 s', kind: 'model', icon: 'wave', tag: 'synth', x: 150, y: 110, w: 210 },
+    { id: 'env', label: 'Envelope', sub: 'loudness over time', kind: 'tool', icon: 'trend', tag: 'envelope', x: 480, y: 110, w: 210, appear: 1 },
+    { id: 'out', label: 'Speakers', sub: 'on, then off', kind: 'infra', icon: 'speaker', tag: 'audio', x: 825, y: 110, w: 190 },
+    { id: 'a', label: 'attack', sub: 'rise', kind: 'cell', x: 135, y: 335, w: 150, appear: 1 },
+    { id: 'd', label: 'decay', sub: 'fall', kind: 'cell', x: 300, y: 335, w: 150, appear: 1 },
+    { id: 's', label: 'sustain', sub: 'hold', kind: 'cell', x: 525, y: 335, w: 270, appear: 1 },
+    { id: 'r', label: 'release', sub: 'fade', kind: 'cell', x: 790, y: 335, w: 200, appear: 1 },
+  ],
+  edges: [
+    { id: 'o-o', from: 'osc', to: 'out', hide: 1 },
+    { id: 'o-e', from: 'osc', to: 'env', appear: 1 },
+    { id: 'e-o', from: 'env', to: 'out', appear: 1 },
+  ],
+  steps: [
+    {
+      title: 'Every note is a flat block',
+      text: [
+        'Mara\'s sawtooth bass plays four notes of 0.5 s. Each one switches on at full loudness and, 0.5 s later, switches off. It sounds stiff, like a buzzer.',
+        'She wants each note to have a shape of its own: a <b>start, a middle and an end</b>.',
+      ],
+      focus: ['osc', 'out', 'o-o'],
+      flows: [{ edge: 'o-o', label: 'on / off', count: 4, duration: 1.6 }],
+      states: { out: 'warn' },
+      metrics: [{ label: 'Each note', value: '0.5 s' }, { label: 'Shape', value: 'flat', tone: 'warn' }],
+    },
+    {
+      title: 'An envelope draws loudness over time',
+      text: [
+        'An <b>envelope</b> turns the loudness up and down during every single note. It has four stages, always in this order: attack, decay, sustain, release.',
+        'The first letters give it its name: ADSR. Each stage is one number.',
+      ],
+      focus: ['env', 'a', 'd', 's', 'r', 'o-e', 'e-o'],
+      subs: { out: 'shaped notes' },
+      flows: [{ edge: 'o-e', label: 'flat note' }, { edge: 'e-o', label: 'shaped note', tone: 'good', delay: 0.9 }],
+      states: { env: 'pulse' },
+      metrics: [{ label: 'Stages', value: '4' }, { label: 'Name', value: 'ADSR', tone: 'info' }],
+      code: ['a', 'd', 's', 'r'],
+    },
+    {
+      title: 'Attack rises, decay falls',
+      text: [
+        '<code>.attack(.1)</code>: the note takes 0.1 s to rise from silence to full loudness. A longer <b>attack</b> makes a softer start.',
+        '<code>.decay(.1)</code>: from that peak it takes 0.1 s to fall to a resting level. Both numbers are times, in seconds.',
+      ],
+      focus: ['a', 'd', 'life'],
+      subs: { a: '0.1 s · to full', d: '0.1 s · to rest' },
+      states: { a: 'good', d: 'good' },
+      metrics: [{ label: 'attack', value: '0.1 s', tone: 'good' }, { label: 'decay', value: '0.1 s', tone: 'good' }, { label: 'Used so far', value: '0.2 of 0.5 s' }],
+      code: ['a', 'd'],
+    },
+    {
+      title: 'Sustain is a level, not a time',
+      text: [
+        '<code>.sustain(.5)</code> is the odd one out: it is the <b>resting level</b>, from 0 (silent) to 1 (full). Here: half loudness.',
+        'The note stays at that level until it ends. Attack and decay used 0.2 s of the 0.5 s, so it rests for the other 0.3 s.',
+      ],
+      focus: ['s', 'life'],
+      subs: { s: 'level 0.5 · held for 0.3 s' },
+      states: { s: 'good' },
+      metrics: [{ label: 'sustain', value: 'level 0.5', tone: 'good' }, { label: 'Held', value: '0.5 − 0.2 = 0.3 s', tone: 'info' }],
+      takeaway: 'Three times and one level: only sustain is not in seconds.',
+      code: 's',
+    },
+    {
+      title: 'Release fades after the note ends',
+      text: [
+        '<code>.release(.2)</code>: when the 0.5 s are over, the sound takes 0.2 s more to fade to silence. That tail is the <b>release</b>.',
+        'So each note is heard for 0.5 + 0.2 = 0.7 s, and its tail overlaps the start of the next one.',
+      ],
+      focus: ['r', 'env', 'out', 'e-o'],
+      subs: { r: '0.2 s · fade out' },
+      flows: [{ edge: 'e-o', label: 'tail', tone: 'info' }],
+      states: { r: 'good' },
+      metrics: [{ label: 'release', value: '0.2 s', tone: 'good' }, { label: 'Heard for', value: '0.5 + 0.2 = 0.7 s', tone: 'info' }],
+      code: 'r',
+    },
+    {
+      title: 'A pluck: no attack, no sustain',
+      text: [
+        'The four numbers fit in one call, in the same order: <code>.adsr(".1:.1:.5:.2")</code>.',
+        'Mara tries <code>.adsr("0:.1:0:.1")</code>. Attack 0 starts at full loudness, and sustain 0 lets the decay fall all the way to silence. Each note is a 0.1 s <b>pluck</b>, like a picked string.',
+      ],
+      focus: ['a', 'd', 's', 'r', 'env', 'out', 'e-o'],
+      subs: { a: '0 s · instant', d: '0.1 s · to 0', s: 'level 0 · silent', r: 'nothing left to fade', out: 'short plucks' },
+      flows: [{ edge: 'e-o', label: 'pluck', count: 4, duration: 1 }],
+      states: { a: 'good', d: 'good', s: 'warn', r: 'warn' },
+      metrics: [{ label: 'adsr', value: '0 : .1 : 0 : .1' }, { label: 'Sound lasts', value: '0.1 s', tone: 'info' }],
+      code: 'short',
+    },
+    {
+      title: 'A pad: slow attack, long release',
+      text: [
+        'Now the opposite: <code>.adsr(".3:.1:.8:1")</code>. Each note swells for 0.3 s and fades for a full second after it ends, so the tails blur into each other. That soft wash is a <b>pad</b>.',
+        'Same sawtooth, same notes. Only the envelope changed.',
+      ],
+      focus: ['a', 'd', 's', 'r', 'env', 'out', 'e-o'],
+      subs: { a: '0.3 s · swell', d: '0.1 s', s: 'level 0.8 · held for 0.1 s', r: '1 s · long fade', out: 'a soft wash' },
+      flows: [{ edge: 'e-o', label: 'pad', tone: 'good', duration: 2.6 }],
+      states: { a: 'good', r: 'good', out: 'good' },
+      metrics: [{ label: 'adsr', value: '.3 : .1 : .8 : 1' }, { label: 'Heard for', value: '0.5 + 1 = 1.5 s', tone: 'info' }],
+      takeaway: 'Attack, decay, release are times. Sustain is a level. Together they shape every note.',
+      code: 'short',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A chord lasts 4 s and has .adsr("1:.2:.6:2"). How long after the chord starts is the sound completely gone?',
+      options: ['6 s', '4 s', '3.8 s', '7.2 s'],
+      answer: 0,
+      why: 'Attack, decay and sustain all happen while the note lasts (4 s). Release is added after it ends: 4 + 2 = 6 s.',
+    },
+    {
+      q: 'Mara wants each bass note to hit at once and die away quickly, well before its 0.5 s slot is over. Which envelope does that?',
+      options: ['.adsr("0:.1:0:.1")', '.adsr(".4:.1:1:.1")', '.adsr("0:.1:1:1")'],
+      answer: 0,
+      why: 'Attack 0 gives the instant hit. Sustain 0 means the decay falls to silence instead of resting at a level, so the note is over after 0.1 s.',
+    },
+  ],
+  readMore: [
+    { title: 'Workshop: First Effects', url: 'https://strudel.cc/workshop/first-effects/' },
+    { title: 'Audio effects', url: 'https://strudel.cc/learn/effects/' },
+  ],
+});
