@@ -128,3 +128,120 @@ window.LESSONS.push({
     { title: 'Workshop: First Sounds', url: 'https://strudel.cc/workshop/first-sounds/' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'samples-load-when-first-played',
+  step: 4,
+  title: 'Samples download the first time they play',
+  summary: 'Mara drops a brand-new drum break in front of her audience and the first hit is silent. Audio files are fetched on first use, so she learns to play new sounds once, quietly, ahead of time.',
+  code: { js: `
+    samples('github:tidalcycles/dirt-samples')   // a map only //@map
+    $: s("bd*4, [~ cp]*2, [~ hh]*4").bank("RolandTR909")
+    $: s("breaks165").gain(0.05)   // quiet warm-up //@warm
+  ` },
+  nodes: [
+    { id: 'editor', label: 'Code editor', sub: 'live on stage', kind: 'app', icon: 'code', tag: 'REPL', x: 115, y: 290, w: 180 },
+    { id: 'map', label: 'Sample map', sub: 'names + URLs only', kind: 'data', icon: 'table', x: 420, y: 110, w: 220 },
+    { id: 'repo', label: 'GitHub repo', sub: 'tidalcycles/dirt-samples', kind: 'external', icon: 'cloud', x: 810, y: 110, w: 230 },
+    { id: 'cache', label: 'Loaded audio', sub: 'breaks165, in memory', kind: 'data', icon: 'memory', tag: 'cache', x: 620, y: 300, w: 220, appear: 3 },
+    { id: 'out', label: 'Speakers', sub: 'the house beat', kind: 'infra', icon: 'speaker', tag: 'audio', x: 830, y: 460, w: 180 },
+  ],
+  edges: [
+    { id: 'e-m', from: 'editor', to: 'map', label: 'samples(…)' },
+    { id: 'm-r', from: 'map', to: 'repo', label: 'strudel.json' },
+    { id: 'e-o', from: 'editor', to: 'out', label: 'hits', bend: 40 },
+    { id: 'r-c', from: 'repo', to: 'cache', label: 'audio file', appear: 3 },
+    { id: 'c-o', from: 'cache', to: 'out', appear: 3 },
+  ],
+  steps: [
+    {
+      title: 'At the start, only a map is loaded',
+      text: [
+        'Before her set, Mara adds a library: <code>samples(\'github:tidalcycles/dirt-samples\')</code>. Strudel fetches one small file from that repo, <code>strudel.json</code>.',
+        'It is a <b>sample map</b>: a list of sound names and the URL of each audio file. No audio has been downloaded yet.',
+      ],
+      focus: ['editor', 'map', 'repo', 'e-m', 'm-r'],
+      flows: [{ edge: 'e-m' }, { edge: 'm-r', label: 'strudel.json', reverse: true, tone: 'info', delay: 0.9 }],
+      metrics: [{ label: 'Map loaded', value: 'yes', tone: 'good' }, { label: 'Audio files loaded', value: '0', tone: 'info' }],
+      code: 'map',
+    },
+    {
+      title: 'A new sound, in front of the audience',
+      text: [
+        'Ten minutes in, she types <code>s("breaks165")</code>, a drum break from that library, and presses Ctrl+Enter.',
+        'Strudel finds the name in the map and only now asks the repo for the audio file. This is <b>lazy loading</b>: nothing is fetched until it is needed.',
+      ],
+      focus: ['editor', 'map', 'repo', 'e-m', 'm-r'],
+      flows: [{ edge: 'e-m', label: 'breaks165?' }, { edge: 'm-r', label: 'GET file', tone: 'warn', delay: 0.9 }],
+      labels: { 'e-m': 'look up', 'm-r': 'fetch' },
+      states: { repo: 'pulse' },
+      metrics: [{ label: 'Audio files loaded', value: '0', tone: 'info' }, { label: 'breaks165', value: 'downloading', tone: 'warn' }],
+    },
+    {
+      title: 'The first hit is silent',
+      text: [
+        'The clock does not wait for downloads. Say the file needs 0.8 s to arrive on the venue\'s Wi-Fi. The first hit of the break was due right away, with nothing to play.',
+        'That is the <b>first-hit trap</b>: the big entrance Mara planned is a hole in the music.',
+      ],
+      focus: ['editor', 'out', 'e-o', 'repo'],
+      flows: [{ edge: 'e-o', label: 'breaks165', tone: 'bad' }],
+      subs: { out: 'beat, no break' },
+      states: { out: 'bad', repo: 'pulse' },
+      metrics: [{ label: 'Download', value: '0.8 s', tone: 'warn' }, { label: 'First hit', value: 'silent', tone: 'bad' }],
+    },
+    {
+      title: 'Once loaded, it stays loaded',
+      text: [
+        'The file arrives and Strudel keeps it in memory. From the next hit on, the break plays on time, every time.',
+        'Each sound is <b>loaded once</b>. Only the very first use pays for the download.',
+      ],
+      focus: ['repo', 'cache', 'out', 'r-c', 'c-o'],
+      flows: [{ edge: 'r-c', tone: 'info' }, { edge: 'c-o', label: 'breaks165', tone: 'good', delay: 0.9 }],
+      subs: { out: 'beat + break' },
+      states: { cache: 'good', out: 'good' },
+      metrics: [{ label: 'Audio files loaded', value: '1', tone: 'good' }, { label: 'Next hits', value: 'on time', tone: 'good' }],
+    },
+    {
+      title: 'The fix: play it quietly before you need it',
+      text: [
+        'So Mara does a <b>warm-up</b>. A minute before the entrance she adds the break with <code>.gain(0.05)</code>, almost silent. The download happens while nobody is listening for it.',
+        'When the moment comes she raises the gain. The file is already in memory, and the first loud hit lands.',
+      ],
+      focus: ['editor', 'cache', 'out', 'e-o', 'c-o'],
+      flows: [{ edge: 'e-o', label: 'breaks165', tone: 'good' }, { edge: 'c-o', tone: 'good', delay: 0.4 }],
+      subs: { cache: 'breaks165, ready early', out: 'beat + break' },
+      states: { cache: 'good', out: 'good', editor: 'good' },
+      metrics: [{ label: 'Warm-up gain', value: '0.05' }, { label: 'First loud hit', value: 'on time', tone: 'good' }],
+      takeaway: 'A new sample can miss its first hit. Trigger it once, quietly, before the moment that matters.',
+      code: 'warm',
+    },
+  ],
+  quiz: [
+    {
+      q: 'Mara\'s set uses a kick she has played all evening and a vocal sample she has never triggered. Which first hit is at risk of being silent?',
+      options: [
+        'The vocal: its audio file is downloaded only when it is first played',
+        'The kick: files that are used often get unloaded',
+        'Both: every hit downloads its file again',
+        'Neither: all audio is downloaded when the page opens',
+      ],
+      answer: 0,
+      why: 'At the start only the map of names and URLs is loaded. Each audio file is fetched on first use and then kept, so only never-played sounds are at risk.',
+    },
+    {
+      q: 'What does samples(\'github:tidalcycles/dirt-samples\') download when Mara runs it?',
+      options: [
+        'One file, strudel.json, that maps sound names to audio URLs',
+        'Every audio file in the repository',
+        'Only the audio files her code mentions',
+        'Nothing until the first sound is played',
+      ],
+      answer: 0,
+      why: 'samples() loads a map. The audio behind each name stays on the server until a pattern plays that name for the first time.',
+    },
+  ],
+  readMore: [
+    { title: 'Samples', url: 'https://strudel.cc/learn/samples/' },
+    { title: 'Workshop: First Sounds', url: 'https://strudel.cc/workshop/first-sounds/' },
+  ],
+});
