@@ -201,14 +201,14 @@ window.LESSONS.push({
     {
       title: '.voicing() turns names into notes',
       text: [
-        'A name is not a sound yet. <code>.voicing()</code> looks each name up and hands the speakers real notes: four at once for Cm7, four at once for Fm7.',
-        'Mara typed two short names. The <b>voicing function</b> typed the eight notes for her.',
+        'A name is not a sound yet. <code>.voicing()</code> looks each name up and hands the speakers real notes: the letters of Cm7 spread over the keyboard, then the letters of Fm7.',
+        'Mara typed two short names. The <b>voicing function</b> chose every note for her.',
       ],
       focus: ['names', 'voi', 'out', 'n-v', 'v-o'],
-      subs: { out: '4 notes at once' },
+      subs: { out: 'a full chord at once' },
       flows: [{ edge: 'n-v', label: 'Cm7' }, { edge: 'v-o', label: 'c eb g bb', tone: 'good', delay: 0.9 }],
       states: { voi: 'pulse', a1: 'good', a2: 'good', a3: 'good', a4: 'good' },
-      metrics: [{ label: 'Typed', value: '2 names' }, { label: 'Played', value: '8 notes', tone: 'good' }],
+      metrics: [{ label: 'Typed', value: '2 names' }, { label: 'Played', value: '2 full chords', tone: 'good' }],
       takeaway: 'chord() names the chord. voicing() picks the notes.',
       code: ['names', 'voicing'],
     },
@@ -216,7 +216,7 @@ window.LESSONS.push({
       title: 'It keeps the notes close together',
       text: [
         'The same chord can be arranged many ways, low to high. One arrangement is called a <b>voicing</b>.',
-        'For each new chord, <code>.voicing()</code> picks an arrangement near the notes it just played, the way a pianist barely moves her hand. Here that is easy: both chords contain c and e flat.',
+        'For each chord, <code>.voicing()</code> picks an arrangement that stays in the same part of the keyboard, the way a pianist barely moves her hand. Here that is easy: both chords contain c and e flat.',
       ],
       focus: ['voi', 'a1', 'a2', 'b3', 'b4', 'share', 'g1', 'g2'],
       flows: [{ edge: 'n-v', label: 'Fm7' }, { edge: 'v-o', label: 'nearby notes', tone: 'good', delay: 0.9 }],
@@ -253,12 +253,12 @@ window.LESSONS.push({
     {
       q: 'Mara writes chord("<Cm7 Fm7 Gm7>").voicing(). What does .voicing() do for her?',
       options: [
-        'Turns each name into notes, chosen near the previous chord\'s notes',
+        'Turns each name into notes, arranged so the chords stay close together',
         'Plays the notes of each chord one after another',
         'Makes all three chords sound in the same cycle',
       ],
       answer: 0,
-      why: 'voicing() looks up each chord name and picks an arrangement of its notes that needs little movement from the last one. The angle brackets still give one chord per cycle.',
+      why: 'voicing() looks up each chord name and picks an arrangement of its notes around the same part of the keyboard, so little movement is needed between chords. The angle brackets still give one chord per cycle.',
     },
   ],
   readMore: [
