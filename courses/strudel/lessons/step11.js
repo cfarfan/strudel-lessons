@@ -360,7 +360,7 @@ window.LESSONS.push({
       ],
       focus: ['rule', 'pat', 'fn', 'out'],
       states: { pat: 'good', fn: 'good', out: 'good', mb0: 'good', mb1: 'bad' },
-      takeaway: 'struct("x ~ x x") imposes a rhythm. mask("<1 0>") lets it through or silences it.',
+      takeaway: 'struct("x ~ x x") imposes a rhythm. mask("&lt;1 0&gt;") lets it through or silences it.',
       code: ['struct', 'mask'],
     },
   ],

@@ -127,7 +127,7 @@ window.LESSONS.push({
   summary: 'Mara doubles her hi-hats with * and stretches a four-note bass line over 8 seconds with /, without touching the tempo.',
   code: { js: `
     $: s("bd hh*2 sd hh*2")   // *2: twice in one slot //@star
-    $: note("[c2 eb2 g2 bb2]/4")   // /4: over 4 cycles //@slash
+    $: note("[c2 c3 eb2 g2]/4")   // /4: over 4 cycles //@slash
       .s("sawtooth").lpf(800)
   ` },
   groups: [
@@ -145,9 +145,9 @@ window.LESSONS.push({
     { id: 'h4b', label: 'hh', sub: '0.25 s', kind: 'cell', x: 862, y: 145, w: 88, appear: 1 },
     { id: 'grp', label: '"[bd sd]*2" plays as "bd sd bd sd"', sub: 'the whole group runs twice per cycle: 0.5 s per sound', kind: 'note', x: 480, y: 270, w: 500, appear: 2 },
     { id: 'n1', label: 'c2', sub: 'cycle 1 · 2 s', kind: 'cell', x: 150, y: 420, w: 170, appear: 3 },
-    { id: 'n2', label: 'eb2', sub: 'cycle 2 · 2 s', kind: 'cell', x: 370, y: 420, w: 170, appear: 3 },
-    { id: 'n3', label: 'g2', sub: 'cycle 3 · 2 s', kind: 'cell', x: 590, y: 420, w: 170, appear: 3 },
-    { id: 'n4', label: 'bb2', sub: 'cycle 4 · 2 s', kind: 'cell', x: 810, y: 420, w: 170, appear: 3 },
+    { id: 'n2', label: 'c3', sub: 'cycle 2 · 2 s', kind: 'cell', x: 370, y: 420, w: 170, appear: 3 },
+    { id: 'n3', label: 'eb2', sub: 'cycle 3 · 2 s', kind: 'cell', x: 590, y: 420, w: 170, appear: 3 },
+    { id: 'n4', label: 'g2', sub: 'cycle 4 · 2 s', kind: 'cell', x: 810, y: 420, w: 170, appear: 3 },
   ],
   edges: [
     { id: 'e12', from: 'n1', to: 'n2', appear: 3 },
@@ -185,12 +185,11 @@ window.LESSONS.push({
       focus: ['grp'],
       states: { grp: 'pulse' },
       metrics: [{ label: 'Group', value: 'bd sd' }, { label: 'Times per cycle', value: '2', tone: 'good' }, { label: 'Each sound', value: '0.5 s' }],
-      code: 'star',
     },
     {
       title: 'Slash stretches a group over cycles',
       text: [
-        'For the bass, Mara wants the opposite: slow. <code>[c2 eb2 g2 bb2]</code> alone would fit in one cycle, 0.5 s per note.',
+        'For the bass, Mara wants the opposite: slow. <code>[c2 c3 eb2 g2]</code> alone would fit in one cycle, 0.5 s per note.',
         'The <b>slash</b> divides the speed. With <code>/4</code> the group takes 4 cycles, which is 8 s. Each cycle plays one note, 2 s long.',
       ],
       focus: ['four', 'n1', 'n2', 'n3', 'n4', 'e12', 'e23', 'e34'],
@@ -324,7 +323,7 @@ window.LESSONS.push({
       flows: [{ edge: 'v23', label: 'next' }],
       states: { r1c3: 'good', r2c3: 'good', r3c3: 'good' },
       metrics: [{ label: 'Cycle 3 plays', value: 'sd', tone: 'good' }, { label: 'Repeats every', value: '2 cycles = 4 s', tone: 'info' }],
-      takeaway: '<a b> plays a in one cycle and b in the next, then starts over.',
+      takeaway: '&lt;a b&gt; plays a in one cycle and b in the next, then starts over.',
       code: 'line',
     },
     {
