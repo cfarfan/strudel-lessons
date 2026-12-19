@@ -60,3 +60,15 @@ FR_I18N.courseUi["fr"] = {   // Français
   "land.steps.lede": "Suivez l'ordre : chaque étape s'appuie sur la précédente. Chaque leçon prend environ quatre minutes, et chaque ligne de code peut être collée dans strudel.cc.",
   "land.credit": "Les listes de lecture renvoient à la {roadmap} sur strudel.cc ; rien n'en est copié. Strudel est un logiciel libre (AGPL-3.0) des contributeurs de Strudel, un portage de Tidal Cycles. Les introductions des étapes, les leçons et les schémas sont originaux et ne sont pas approuvés par le projet Strudel.",
 };
+
+FR_I18N.courseUi["nl"] = {   // Nederlands
+  "site.title": "{site} · Strudel in geanimeerde lessen",
+  "brand.sub": "Live coding van muziek, geanimeerd",
+  "roadmap.name": "Strudel-documentatie",
+  "land.kicker": "Strudel · {n} geanimeerde lessen",
+  "land.title": "Typ een regel, hoor een beat: maak muziek met code",
+  "land.lede": "Strudel is een gratis instrument dat in je browser draait: je typt patterns en ze loopen als muziek. Cycli, haakjes, samples, noten, toonladders, synths, effecten, signalen en patterntrucs: zie ze allemaal bewegen terwijl Mara een track bouwt voor haar liveset. {steps} stappen, {n} diagrammen die bewegen en een korte check na elke les.",
+  "land.steps.title": "{n} stappen, van één kick tot een liveset",
+  "land.steps.lede": "Ga op volgorde: elke stap bouwt voort op de vorige. Elke les duurt ongeveer vier minuten, en elke regel code kun je in strudel.cc plakken.",
+  "land.credit": "De leeslijsten linken naar de {roadmap} op strudel.cc; er is niets uit gekopieerd. Strudel is vrije software (AGPL-3.0) van de Strudel-bijdragers, een port van Tidal Cycles. De intro's van de stappen, de lessen en de diagrammen zijn origineel en worden niet onderschreven door het Strudel-project.",
+};
