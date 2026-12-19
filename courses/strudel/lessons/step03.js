@@ -114,3 +114,138 @@ window.LESSONS.push({
     { title: 'Workshop: First Notes', url: 'https://strudel.cc/workshop/first-notes/' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'dollar-sign-patterns',
+  step: 3,
+  title: '$: gives every part its own line',
+  summary: 'Mara writes drums, bass and melody on three lines and hears only one. With $: in front, all three play together, and _$: mutes one without deleting it.',
+  code: { js: `
+    $: s("bd*4, [~ cp]*2, [~ hh]*4").bank("RolandTR909")   //@drums
+    _$: note("c2 c3 eb2 g2").s("sawtooth").lpf(800)   // _ = muted //@bass
+    $: n("0 2 4 7").scale("C4:minor").s("piano")   //@mel
+  ` },
+  nodes: [
+    { id: 'editor', label: 'Code editor', sub: 'three lines', kind: 'app', icon: 'code', tag: 'REPL', x: 120, y: 270, w: 180 },
+    { id: 'drums', label: 'Drums', sub: 'ignored', kind: 'data', icon: 'list', tag: 'pattern', x: 480, y: 110, w: 220 },
+    { id: 'bass', label: 'Bass', sub: 'ignored', kind: 'data', icon: 'list', tag: 'pattern', x: 480, y: 270, w: 220 },
+    { id: 'mel', label: 'Melody', sub: 'the last line: plays', kind: 'data', icon: 'list', tag: 'pattern', x: 480, y: 430, w: 220 },
+    { id: 'out', label: 'Speakers', sub: 'melody only', kind: 'infra', icon: 'speaker', tag: 'audio', x: 840, y: 270, w: 180 },
+    { id: 'signs', label: 'Two signs', sub: '$: play · _$: mute', kind: 'note', x: 130, y: 450, w: 200, appear: 4 },
+  ],
+  edges: [
+    { id: 'e-d', from: 'editor', to: 'drums', label: 'line 1' },
+    { id: 'e-b', from: 'editor', to: 'bass', label: 'line 2' },
+    { id: 'e-m', from: 'editor', to: 'mel', label: 'line 3' },
+    { id: 'd-o', from: 'drums', to: 'out', appear: 1 },
+    { id: 'b-o', from: 'bass', to: 'out', appear: 1 },
+    { id: 'm-o', from: 'mel', to: 'out' },
+  ],
+  steps: [
+    {
+      title: 'Three lines, one sound',
+      text: [
+        'Mara types her drums, her bass and her melody on three lines and presses Ctrl+Enter. She hears only the piano melody.',
+        'This is the <b>last-line trap</b>. When plain patterns follow each other, Strudel plays only the last one. The two lines above it are thrown away.',
+      ],
+      focus: ['editor', 'mel', 'out', 'e-m', 'm-o'],
+      flows: [{ edge: 'e-m' }, { edge: 'm-o', label: 'melody', delay: 0.9 }],
+      states: { drums: 'bad', bass: 'bad' },
+      metrics: [{ label: 'Lines written', value: '3' }, { label: 'Lines heard', value: '1', tone: 'bad' }],
+    },
+    {
+      title: '$: in front of each line',
+      text: [
+        'She puts <b>$:</b> in front of every pattern. The dollar sign and colon tell Strudel: play this one too, alongside the others.',
+        'Now three patterns run at once. They share the same clock, so every one of them starts its cycle at the same moment.',
+      ],
+      focus: ['drums', 'bass', 'mel', 'out', 'd-o', 'b-o', 'm-o'],
+      flows: [
+        { edge: 'd-o', label: 'drums', tone: 'good' },
+        { edge: 'b-o', label: 'bass', tone: 'info', delay: 0 },
+        { edge: 'm-o', label: 'melody', delay: 0 },
+      ],
+      subs: { drums: '$: 10 hits per cycle', bass: '$: 4 notes per cycle', mel: '$: 4 notes per cycle', out: 'all three parts', editor: 'three $: lines' },
+      labels: { 'e-d': '$:', 'e-b': '$:', 'e-m': '$:' },
+      states: { drums: 'good', bass: 'good', mel: 'good' },
+      metrics: [{ label: 'Lines written', value: '3' }, { label: 'Lines heard', value: '3', tone: 'good' }],
+      takeaway: 'One $: per part. Without it, only the last pattern plays.',
+      code: ['drums', 'bass', 'mel'],
+    },
+    {
+      title: '_$: mutes one part',
+      text: [
+        'In the middle of her set Mara wants the bass to drop out for a while. She types an underscore in front: <code>_$:</code>, and presses Ctrl+Enter.',
+        'The line is <b>muted</b>. Its code stays in the editor, ready to return. Drums and melody keep playing.',
+      ],
+      focus: ['editor', 'bass', 'e-b'],
+      flows: [
+        { edge: 'e-b', label: '_$:', tone: 'warn' },
+        { edge: 'd-o', tone: 'good', delay: 0.6 },
+        { edge: 'm-o', delay: 0.6 },
+      ],
+      subs: { bass: '_$: muted, not deleted', out: 'drums + melody' },
+      labels: { 'e-b': '_$:' },
+      states: { bass: 'warn' },
+      metrics: [{ label: 'Lines written', value: '3' }, { label: 'Lines heard', value: '2', tone: 'warn' }],
+      code: 'bass',
+    },
+    {
+      title: 'Delete the underscore: the bass is back',
+      text: [
+        'Sixteen cycles later, which is 32 s, she removes the underscore and presses Ctrl+Enter. The bass returns <b>in time</b> with the rest, because all patterns follow the same clock.',
+        'One character out, one character in. That is how a live coder builds tension and release.',
+      ],
+      focus: ['bass', 'out', 'b-o', 'e-b'],
+      flows: [
+        { edge: 'e-b', label: '$:', tone: 'good' },
+        { edge: 'b-o', label: 'bass', tone: 'info', delay: 0.9 },
+      ],
+      subs: { bass: '$: 4 notes per cycle', out: 'all three parts' },
+      labels: { 'e-b': '$:' },
+      states: { bass: 'good', out: 'good' },
+      metrics: [{ label: 'Muted for', value: '16 cycles = 32 s' }, { label: 'Lines heard', value: '3', tone: 'good' }],
+      code: 'bass',
+    },
+    {
+      title: 'One line per part',
+      text: [
+        'From here on, Mara\'s track is a list of <code>$:</code> lines: drums, bass, melody, and later chords. Each line is one <b>part</b> she can change or mute alone.',
+        'She edits a line, presses Ctrl+Enter, and the other parts keep playing as they were.',
+      ],
+      focus: ['signs', 'drums', 'bass', 'mel'],
+      states: { drums: 'good', bass: 'good', mel: 'good' },
+      metrics: [{ label: 'Parts', value: '3', tone: 'info' }, { label: 'To mute one', value: '1 character', tone: 'good' }],
+      takeaway: '$: plays a pattern next to the others. _$: mutes it and keeps the code.',
+      code: ['drums', 'bass', 'mel'],
+    },
+  ],
+  quiz: [
+    {
+      q: 'A friend types two lines with nothing in front: s("bd*4") and, below it, note("c2 g2"). What plays after Ctrl+Enter?',
+      options: [
+        'Only the notes c2 and g2: the last pattern wins',
+        'Only the kick: the first pattern wins',
+        'Both, the kick and the notes together',
+        'Nothing: two patterns without $: are an error',
+      ],
+      answer: 0,
+      why: 'Without $: only the last pattern is played. Put $: in front of each line to hear both.',
+    },
+    {
+      q: 'Mara wants silence from the drums for a breakdown, and wants them back with one keystroke later. What is the best move?',
+      options: [
+        'Change the drum line\'s $: to _$: and press Ctrl+Enter',
+        'Delete the drum line and retype it later',
+        'Press Ctrl+. and then Ctrl+Enter when the drums should return',
+        'Replace every drum name in the string with ~',
+      ],
+      answer: 0,
+      why: '_$: mutes one pattern and keeps its code, so one keystroke brings it back. Ctrl+. would stop every part.',
+    },
+  ],
+  readMore: [
+    { title: 'Workshop: First Notes', url: 'https://strudel.cc/workshop/first-notes/' },
+    { title: 'Mini-notation', url: 'https://strudel.cc/learn/mini-notation/' },
+  ],
+});
