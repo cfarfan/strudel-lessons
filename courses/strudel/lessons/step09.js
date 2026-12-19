@@ -14,7 +14,7 @@ window.LESSONS.push({
   ],
   nodes: [
     { id: 'pat', label: 'Hi-hats', sub: 's("hh*8").gain(.5)', kind: 'data', icon: 'list', tag: 'pattern', x: 150, y: 90, w: 230 },
-    { id: 'sig', label: 'Signal', sub: 'saw: 0 → 1 every 2 s', kind: 'service', icon: 'trend', tag: 'moving value', x: 480, y: 215, w: 230, appear: 1 },
+    { id: 'sig', label: 'Signal', sub: 'saw: 0 → 1 every 2 s', kind: 'service', icon: 'trend', tag: 'signal', x: 480, y: 215, w: 230, appear: 1 },
     { id: 'out', label: 'Speakers', sub: '8 equal hits', kind: 'infra', icon: 'speaker', tag: 'audio', x: 820, y: 90, w: 190 },
     { id: 'h0', label: 'hh', sub: 'gain 0.5', tag: '0 s', kind: 'cell', x: 95, y: 425, w: 90 },
     { id: 'h1', label: 'hh', sub: 'gain 0.5', tag: '0.25 s', kind: 'cell', x: 205, y: 425, w: 90 },
@@ -196,7 +196,7 @@ window.LESSONS.push({
       title: 'slow: how long one sweep takes',
       text: [
         '<code>.slow(4)</code> <b>stretches</b> the signal: one sweep now takes 4 cycles, which is 8 s. It is the same function that slows down any pattern.',
-        'The peak of 2000 Hz arrives at 2 s and the darkest point at 6 s. In between, 16 bass notes each read the knob, so the filter moves in 16 small steps.',
+        'The peak of 2000 Hz arrives at 2 s and the darkest point at 6 s. Over the whole sweep, 16 bass notes each read the knob, so the filter moves in 16 small steps.',
       ],
       focus: ['slow', 'range', 'lpf', 'r-s', 'sl-l', 'sweep', 'q0', 'q1', 'q2', 'q3'],
       subs: { q0: '0 s · 1200 Hz', q1: '2 s · 2000 Hz', q2: '4 s · 1200 Hz', q3: '6 s · 400 Hz' },
@@ -206,9 +206,9 @@ window.LESSONS.push({
       code: 'slow',
     },
     {
-      title: 'The filter breathes for the whole set',
+      title: 'The filter breathes by itself',
       text: [
-        'The bass now opens up and closes again every 8 s, with no hands. In a 20-minute set that is 150 sweeps Mara never has to play.',
+        'The bass now opens up and closes again every 8 s, with no hands. Left running for a 20-minute set, that would be 150 sweeps Mara never has to play.',
         'Any signal can be aimed the same way: pick a shape, set how far with <code>range</code>, set how long with <code>slow</code>. That hands-free movement is called <b>modulation</b>.',
       ],
       focus: ['sig', 'range', 'slow', 'lpf', 'out', 's-r', 'r-s', 'sl-l', 'l-o'],
