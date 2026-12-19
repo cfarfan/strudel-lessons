@@ -245,3 +245,128 @@ window.LESSONS.push({
     { title: 'Workshop: First Notes', url: 'https://strudel.cc/workshop/first-notes/' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'angle-brackets-take-turns',
+  step: 2,
+  title: 'Angle brackets take turns',
+  summary: 'Mara wants a snare in one bar and a clap in the next. Angle brackets play one item per cycle, so the loop gets longer and the beat keeps its speed.',
+  code: { js: `
+    s("bd hh <sd cp> hh")   // sd in one cycle, cp in the next //@line
+  ` },
+  groups: [
+    { id: 'g1', label: 'cycle 1 · 0–2 s', x: 20, y: 136, w: 920, h: 98 },
+    { id: 'g2', label: 'cycle 2 · 2–4 s', x: 20, y: 251, w: 920, h: 98, appear: 2 },
+    { id: 'g3', label: 'cycle 3 · 4–6 s', x: 20, y: 366, w: 920, h: 98, appear: 3 },
+  ],
+  nodes: [
+    { id: 'pat', label: 'Pattern', sub: '"bd hh sd hh"', kind: 'data', icon: 'list', x: 480, y: 60, w: 300 },
+    { id: 'r1c1', label: 'bd', sub: '0.5 s', kind: 'cell', x: 265, y: 191, w: 140 },
+    { id: 'r1c2', label: 'hh', sub: '0.5 s', kind: 'cell', x: 445, y: 191, w: 140 },
+    { id: 'r1c3', label: 'sd', sub: '0.5 s', kind: 'cell', x: 625, y: 191, w: 140 },
+    { id: 'r1c4', label: 'hh', sub: '0.5 s', kind: 'cell', x: 805, y: 191, w: 140 },
+    { id: 'r2c1', label: 'bd', sub: '0.5 s', kind: 'cell', x: 265, y: 306, w: 140, appear: 2 },
+    { id: 'r2c2', label: 'hh', sub: '0.5 s', kind: 'cell', x: 445, y: 306, w: 140, appear: 2 },
+    { id: 'r2c3', label: 'cp', sub: '0.5 s', kind: 'cell', x: 625, y: 306, w: 140, appear: 2 },
+    { id: 'r2c4', label: 'hh', sub: '0.5 s', kind: 'cell', x: 805, y: 306, w: 140, appear: 2 },
+    { id: 'r3c1', label: 'bd', sub: '0.5 s', kind: 'cell', x: 265, y: 421, w: 140, appear: 3 },
+    { id: 'r3c2', label: 'hh', sub: '0.5 s', kind: 'cell', x: 445, y: 421, w: 140, appear: 3 },
+    { id: 'r3c3', label: 'sd', sub: '0.5 s', kind: 'cell', x: 625, y: 421, w: 140, appear: 3 },
+    { id: 'r3c4', label: 'hh', sub: '0.5 s', kind: 'cell', x: 805, y: 421, w: 140, appear: 3 },
+  ],
+  edges: [
+    { id: 'v12', from: 'r1c3', to: 'r2c3', appear: 2 },
+    { id: 'v23', from: 'r2c3', to: 'r3c3', appear: 3 },
+  ],
+  steps: [
+    {
+      title: 'Every cycle is the same',
+      text: [
+        'Mara\'s drum line <code>s("bd hh sd hh")</code> plays the same four sounds in every cycle. She wants the third slot to change: a snare in one cycle, a clap (<code>cp</code>) in the next.',
+        'Typing <code>cp</code> as a fifth item would not do that. It would squeeze five sounds into every cycle. She needs <b>variation over time</b>.',
+      ],
+      focus: ['pat', 'g1', 'r1c1', 'r1c2', 'r1c3', 'r1c4'],
+      states: { r1c3: 'pulse' },
+      metrics: [{ label: 'Slots', value: '4', tone: 'info' }, { label: 'Each slot', value: '0.5 s' }, { label: 'Repeats every', value: '2 s' }],
+    },
+    {
+      title: 'Angle brackets: one slot, several candidates',
+      text: [
+        'She writes <code>"bd hh &lt;sd cp&gt; hh"</code>. The <b>angle brackets</b> count as one item, so there are still four slots of 0.5 s.',
+        'Inside them, only one item plays per cycle. In cycle 1 it is the first one: <code>sd</code>.',
+      ],
+      focus: ['pat', 'r1c3'],
+      subs: { pat: '"bd hh <sd cp> hh"' },
+      states: { r1c3: 'good' },
+      callout: { node: 'r1c3', text: 'cycle 1 picks sd', below: true },
+      metrics: [{ label: 'Slots', value: '4', tone: 'info' }, { label: 'Each slot', value: '0.5 s' }, { label: 'Cycle 1 plays', value: 'sd', tone: 'good' }],
+      code: 'line',
+    },
+    {
+      title: 'Cycle 2 plays the clap',
+      text: [
+        'Two seconds later the cycle starts again, and the angle brackets move on to their second item: <code>cp</code>.',
+        'The items <b>take turns</b>, one per cycle. Kick and hats are the same as before, and every slot is still 0.5 s.',
+      ],
+      focus: ['g2', 'r2c1', 'r2c2', 'r2c3', 'r2c4', 'v12'],
+      flows: [{ edge: 'v12', label: 'next' }],
+      states: { r1c3: 'good', r2c3: 'good' },
+      metrics: [{ label: 'Slots', value: '4', tone: 'info' }, { label: 'Each slot', value: '0.5 s' }, { label: 'Cycle 2 plays', value: 'cp', tone: 'good' }],
+      code: 'line',
+    },
+    {
+      title: 'Cycle 3 starts the list again',
+      text: [
+        'The list has only two items, so in cycle 3 it <b>wraps around</b> to the first one: the snare is back.',
+        'Odd cycles play sd, even cycles play cp. The full loop is now 2 cycles long, which is 4 s.',
+      ],
+      focus: ['g3', 'r3c1', 'r3c2', 'r3c3', 'r3c4', 'v23'],
+      flows: [{ edge: 'v23', label: 'next' }],
+      states: { r1c3: 'good', r2c3: 'good', r3c3: 'good' },
+      metrics: [{ label: 'Cycle 3 plays', value: 'sd', tone: 'good' }, { label: 'Repeats every', value: '2 cycles = 4 s', tone: 'info' }],
+      takeaway: '<a b> plays a in one cycle and b in the next, then starts over.',
+      code: 'line',
+    },
+    {
+      title: 'Longer loop, same speed',
+      text: [
+        'Compare the columns. Kick, hats and the third slot start at the same moments in every cycle. The <b>tempo</b> did not change at all.',
+        'A third item, as in <code>&lt;sd cp oh&gt;</code>, would not make anything faster either. The loop would be 3 cycles long, 6 s.',
+      ],
+      focus: ['g1', 'g2', 'g3', 'pat'],
+      states: { r1c1: 'good', r2c1: 'good', r3c1: 'good', r1c3: 'good', r2c3: 'good', r3c3: 'good' },
+      subs: { r1c1: 'starts at 0 s', r2c1: 'starts at 2 s', r3c1: 'starts at 4 s' },
+      metrics: [{ label: 'Each slot', value: '0.5 s', tone: 'good' }, { label: '<sd cp>', value: '4 s loop' }, { label: '<sd cp oh>', value: '6 s loop' }],
+      takeaway: 'Square brackets make sounds faster. Angle brackets make the loop longer.',
+      code: 'line',
+    },
+  ],
+  quiz: [
+    {
+      q: 'Mara plays s("hh <bd sd cp>"). Which sounds does cycle 4 play?',
+      options: [
+        'hh, then bd: the list of three starts over',
+        'hh, then cp: the last item keeps playing',
+        'hh only: the list has run out',
+        'hh, bd, sd and cp, all in one cycle',
+      ],
+      answer: 0,
+      why: 'Angle brackets play one item per cycle and wrap around. Cycles 1, 2, 3 play bd, sd, cp, so cycle 4 is bd again.',
+    },
+    {
+      q: 'She changes s("bd <sd cp>") to s("bd <sd cp oh rim>"). What happens to the length of each sound?',
+      options: [
+        'Nothing: still 1 s each. Only the full loop grows, from 4 s to 8 s',
+        'Each sound gets shorter, because five sounds share the cycle',
+        'The cycle grows to 8 s, so every sound gets longer',
+        'bd stays 1 s, and the four other sounds share the second half, 0.25 s each',
+      ],
+      answer: 0,
+      why: 'The angle brackets are one item whatever they hold. Two items means two slots of 1 s; adding candidates only adds cycles to the loop.',
+    },
+  ],
+  readMore: [
+    { title: 'Mini-notation', url: 'https://strudel.cc/learn/mini-notation/' },
+    { title: 'Workshop: First Sounds', url: 'https://strudel.cc/workshop/first-sounds/' },
+  ],
+});
