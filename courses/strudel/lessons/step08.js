@@ -260,3 +260,125 @@ window.LESSONS.push({
     { title: 'Workshop: First Effects', url: 'https://strudel.cc/workshop/first-effects/' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'delay-and-reverb-share-an-orbit',
+  step: 8,
+  title: 'Delay and reverb are shared rooms',
+  summary: 'Mara gives her melody a big hall and her drums a small room, and one of them loses: reverb and delay are shared by every pattern on the same orbit.',
+  code: { js: `
+    $: n("0 2 4 7").scale("C4:minor").s("piano")
+      .room(.8).roomsize(8).delay(.5)   // a big hall and an echo //@mel
+    $: s("bd*4, [~ cp]*2, [~ hh]*4").bank("RolandTR909")
+      .room(.2).roomsize(1)             // a small, tight room //@drums
+      .orbit(2)                         // its own reverb and delay //@orbit
+  ` },
+  groups: [
+    { id: 'o1', label: 'orbit 1 (the default)', x: 330, y: 45, w: 300, h: 215, appear: 1 },
+    { id: 'o2', label: 'orbit 2', x: 330, y: 305, w: 300, h: 215, appear: 4 },
+  ],
+  nodes: [
+    { id: 'mel', label: 'Melody', sub: '.room(.8).roomsize(8)', kind: 'data', icon: 'list', tag: 'pattern', x: 130, y: 150, w: 210 },
+    { id: 'drums', label: 'Drums', sub: '.room(.2).roomsize(1)', kind: 'data', icon: 'list', tag: 'pattern', x: 130, y: 410, w: 210, appear: 2 },
+    { id: 'rev1', label: 'Reverb', sub: 'size 8: a big hall', kind: 'tool', icon: 'wrench', tag: 'effect', x: 480, y: 110, w: 200 },
+    { id: 'del1', label: 'Delay', sub: 'echoes', kind: 'tool', icon: 'wrench', tag: 'effect', x: 480, y: 205, w: 200 },
+    { id: 'rev2', label: 'Reverb', sub: 'size 1: a small room', kind: 'tool', icon: 'wrench', tag: 'effect', x: 480, y: 370, w: 200, appear: 4 },
+    { id: 'del2', label: 'Delay', sub: 'free to use', kind: 'tool', icon: 'wrench', tag: 'effect', x: 480, y: 465, w: 200, appear: 4 },
+    { id: 'out', label: 'Speakers', sub: 'melody in a hall', kind: 'infra', icon: 'speaker', tag: 'audio', x: 840, y: 280, w: 190 },
+  ],
+  edges: [
+    { id: 'm-r', from: 'mel', to: 'rev1' },
+    { id: 'm-d', from: 'mel', to: 'del1' },
+    { id: 'r1-o', from: 'rev1', to: 'out' },
+    { id: 'd1-o', from: 'del1', to: 'out' },
+    { id: 'd-r1', from: 'drums', to: 'rev1', bend: -70, appear: 2, hide: 4 },
+    { id: 'd-r2', from: 'drums', to: 'rev2', appear: 4 },
+    { id: 'r2-o', from: 'rev2', to: 'out', appear: 4 },
+  ],
+  steps: [
+    {
+      title: 'A big hall for the melody',
+      text: [
+        'Mara wants her piano melody to float. <code>.room(.8)</code> sends it into a <b>reverb</b>, the sound of a room, and <code>.roomsize(8)</code> makes that room a big hall.',
+        '<code>.delay(.5)</code> also sends it into a delay, which repeats it as echoes.',
+      ],
+      focus: ['mel', 'rev1', 'del1', 'out', 'm-r', 'm-d', 'r1-o', 'd1-o'],
+      flows: [{ edge: 'm-r', label: 'send .8' }, { edge: 'm-d', label: 'send .5', tone: 'info' }, { edge: 'r1-o', label: 'hall', tone: 'good', delay: 1 }, { edge: 'd1-o', label: 'echoes', tone: 'info', delay: 1.2 }],
+      metrics: [{ label: 'room', value: '0.8' }, { label: 'roomsize', value: '8', tone: 'info' }, { label: 'delay', value: '0.5' }],
+      code: 'mel',
+    },
+    {
+      title: 'They live outside the pattern',
+      text: [
+        'A filter belongs to one pattern. Reverb and delay do not: Strudel keeps one of each in a box called an <b>orbit</b>, and every pattern starts on orbit 1.',
+        'A pattern only decides how much of itself to send in: 0.8 to the reverb, 0.5 to the delay.',
+      ],
+      focus: ['o1', 'rev1', 'del1', 'm-r', 'm-d'],
+      flows: [{ edge: 'm-r', label: 'send .8' }, { edge: 'm-d', label: 'send .5', tone: 'info' }],
+      states: { rev1: 'pulse', del1: 'pulse' },
+      metrics: [{ label: 'Orbit 1', value: '1 reverb + 1 delay', tone: 'info' }, { label: 'Patterns on it', value: '1' }],
+      code: 'mel',
+    },
+    {
+      title: 'The drums walk into the same room',
+      text: [
+        'For the drums Mara wants the opposite: a touch of a small, tight room. She writes <code>.room(.2).roomsize(1)</code>.',
+        'The drums are on orbit 1 too. Their sound, and their wish for size 1, go to the <b>same reverb</b> the melody is using.',
+      ],
+      focus: ['drums', 'mel', 'rev1', 'd-r1', 'm-r', 'o1'],
+      flows: [{ edge: 'm-r', label: 'size 8' }, { edge: 'd-r1', label: 'size 1', tone: 'warn' }],
+      states: { rev1: 'warn' },
+      metrics: [{ label: 'Orbit 1', value: '1 reverb + 1 delay', tone: 'info' }, { label: 'Patterns on it', value: '2', tone: 'warn' }],
+      code: ['mel', 'drums'],
+    },
+    {
+      title: 'The trap: one room cannot be two sizes',
+      text: [
+        'How much to send is each pattern\'s own choice. The size of the room is not: one reverb has <b>one size</b>.',
+        'The melody asks for 8 and the drums ask for 1. They cannot both get it, and the result is unpredictable: the hall may collapse, or the drums may drown in it.',
+      ],
+      focus: ['rev1', 'mel', 'drums', 'm-r', 'd-r1', 'out', 'r1-o'],
+      subs: { rev1: 'size 8 or size 1?', out: 'one of them loses' },
+      flows: [{ edge: 'm-r', label: 'size 8' }, { edge: 'd-r1', label: 'size 1', tone: 'bad' }, { edge: 'r1-o', label: '?', tone: 'bad', delay: 1 }],
+      states: { rev1: 'bad', out: 'bad' },
+      metrics: [{ label: 'Sizes asked for', value: '8 and 1', tone: 'bad' }, { label: 'Reverbs', value: '1', tone: 'bad' }],
+      code: ['mel', 'drums'],
+    },
+    {
+      title: '.orbit(2): a room of their own',
+      text: [
+        'Mara adds <code>.orbit(2)</code> to the drums. That moves them to a second orbit, with <b>its own reverb and delay</b>.',
+        'Now the melody keeps its hall of size 8 on orbit 1, and the drums get their small room of size 1 on orbit 2.',
+      ],
+      focus: ['mel', 'drums', 'rev1', 'rev2', 'del2', 'out', 'm-r', 'd-r2', 'r1-o', 'r2-o', 'o1', 'o2'],
+      subs: { rev1: 'size 8: a big hall', out: 'hall + tight drums', drums: 'now with .orbit(2)' },
+      flows: [{ edge: 'm-r', label: 'size 8' }, { edge: 'd-r2', label: 'size 1', tone: 'good' }, { edge: 'r1-o', label: 'hall', tone: 'good', delay: 1 }, { edge: 'r2-o', label: 'small room', tone: 'good', delay: 1.2 }],
+      states: { rev1: 'good', rev2: 'good', out: 'good' },
+      metrics: [{ label: 'Orbit 1', value: 'melody, size 8', tone: 'good' }, { label: 'Orbit 2', value: 'drums, size 1', tone: 'good' }],
+      takeaway: 'One reverb and one delay per orbit. Different settings need different orbits.',
+      code: ['drums', 'orbit'],
+    },
+  ],
+  quiz: [
+    {
+      q: 'Mara plays three patterns with $: and none of them has .orbit(). All three use .room(). How many reverbs are running?',
+      options: ['One, shared by all three', 'Three, one per pattern', 'None until she adds .orbit(1)'],
+      answer: 0,
+      why: 'Every pattern starts on orbit 1, and an orbit has exactly one reverb and one delay. All three patterns send into the same one.',
+    },
+    {
+      q: 'Her bass has .delay(".5:.25") and her hi-hats have .delay(".5:.125"): two different echo times. The echoes sound wrong. What fixes it?',
+      options: [
+        'Add .orbit(2) to one of the two patterns',
+        'Raise the delay level of both to 1',
+        'Write .delay() before the other effects',
+      ],
+      answer: 0,
+      why: 'Both patterns share the one delay of orbit 1, and a delay has one echo time. Moving one pattern to another orbit gives it a delay of its own.',
+    },
+  ],
+  readMore: [
+    { title: 'Audio effects', url: 'https://strudel.cc/learn/effects/' },
+    { title: 'Workshop: First Effects', url: 'https://strudel.cc/workshop/first-effects/' },
+  ],
+});
