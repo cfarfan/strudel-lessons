@@ -126,3 +126,123 @@ window.LESSONS.push({
     { title: 'Workshop: Pattern Effects', url: 'https://strudel.cc/workshop/pattern-effects/' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'rev-and-jux',
+  step: 10,
+  title: 'jux plays a changed copy in the other ear',
+  summary: 'Mara reverses a four-note line with rev, then uses jux to keep the original in the left speaker and the reversed copy in the right.',
+  code: { js: `
+    note("c3 eb3 g3 bb3")   // 4 notes of 0.5 s //@notes
+      .s("piano")
+      .jux(rev)             // left: as written. right: reversed //@jux
+  ` },
+  groups: [
+    { id: 'g1', label: 'as written: one cycle = 2 s', x: 268, y: 96, w: 454, h: 104 },
+    { id: 'g2', label: 'reversed: the same 2 s', x: 268, y: 336, w: 454, h: 104, appear: 1 },
+  ],
+  nodes: [
+    { id: 'pat', label: 'Pattern', sub: '"c3 eb3 g3 bb3"', kind: 'data', icon: 'list', x: 110, y: 150, w: 180 },
+    { id: 'fn', label: 'Function', sub: '.rev()', kind: 'service', icon: 'zap', tag: 'function', x: 110, y: 390, w: 180, appear: 1 },
+    { id: 'a0', label: 'c3', sub: '0 s', kind: 'cell', x: 330, y: 150, w: 90 },
+    { id: 'a1', label: 'eb3', sub: '0.5 s', kind: 'cell', x: 440, y: 150, w: 90 },
+    { id: 'a2', label: 'g3', sub: '1 s', kind: 'cell', x: 550, y: 150, w: 90 },
+    { id: 'a3', label: 'bb3', sub: '1.5 s', kind: 'cell', x: 660, y: 150, w: 90 },
+    { id: 'b0', label: 'bb3', sub: '0 s', kind: 'cell', x: 330, y: 390, w: 90, appear: 1 },
+    { id: 'b1', label: 'g3', sub: '0.5 s', kind: 'cell', x: 440, y: 390, w: 90, appear: 1 },
+    { id: 'b2', label: 'eb3', sub: '1 s', kind: 'cell', x: 550, y: 390, w: 90, appear: 1 },
+    { id: 'b3', label: 'c3', sub: '1.5 s', kind: 'cell', x: 660, y: 390, w: 90, appear: 1 },
+    { id: 'spkL', label: 'Left speaker', sub: 'as written', kind: 'infra', icon: 'speaker', tag: 'audio', x: 850, y: 150, w: 170, appear: 2 },
+    { id: 'spkR', label: 'Right speaker', sub: 'reversed copy', kind: 'infra', icon: 'speaker', tag: 'audio', x: 850, y: 390, w: 170, appear: 2 },
+    { id: 'rule', label: '.jux(f)', sub: 'left: the pattern · right: f applied to a copy', kind: 'note', x: 495, y: 270, w: 400, appear: 4 },
+  ],
+  edges: [
+    { id: 'p-a', from: 'pat', to: 'a0' },
+    { id: 'p-f', from: 'pat', to: 'fn', label: 'each cycle', appear: 1 },
+    { id: 'f-b', from: 'fn', to: 'b0', appear: 1 },
+    { id: 'a-l', from: 'a3', to: 'spkL', appear: 2 },
+    { id: 'b-r', from: 'b3', to: 'spkR', appear: 2 },
+  ],
+  steps: [
+    {
+      title: 'One line, the same in both ears',
+      text: [
+        'Mara plays four notes of a C minor 7 chord, one after the other: c3, eb3, g3, bb3. Each lasts 0.5 s.',
+        'Both speakers get exactly the same sound, so the line sits in the middle. That is called <b>mono</b>, and for 20 minutes it sounds flat.',
+      ],
+      focus: ['pat', 'g1', 'a0', 'a1', 'a2', 'a3', 'p-a'],
+      flows: [{ edge: 'p-a' }],
+      metrics: [{ label: 'Notes per cycle', value: '4', tone: 'info' }, { label: 'One note', value: '0.5 s' }],
+      code: 'notes',
+    },
+    {
+      title: '.rev() plays each cycle backwards',
+      text: [
+        'First tool: <b>rev</b>, short for reverse. With <code>.rev()</code> every cycle is played from its end to its start.',
+        'c3 eb3 g3 bb3 becomes bb3 g3 eb3 c3. Still 4 notes of 0.5 s in the same 2 seconds. Only the order inside the cycle flips.',
+      ],
+      focus: ['fn', 'g2', 'b0', 'b1', 'b2', 'b3', 'p-f', 'f-b'],
+      flows: [{ edge: 'p-f', label: 'c3 eb3 g3 bb3' }, { edge: 'f-b', tone: 'good', delay: 0.9 }],
+      metrics: [{ label: 'As written', value: 'c3 eb3 g3 bb3' }, { label: 'Reversed', value: 'bb3 g3 eb3 c3', tone: 'good' }],
+      code: 'notes',
+    },
+    {
+      title: '.jux(rev): original left, reversed right',
+      text: [
+        'With <code>.rev()</code> alone the original is gone. Mara wants both, so she writes <code>.jux(rev)</code> instead.',
+        '<b>jux</b> makes a copy of the pattern, applies the function to the copy, and sends the two to different speakers: the original to the left, the changed copy to the right.',
+      ],
+      focus: ['fn', 'spkL', 'spkR', 'g1', 'g2', 'a0', 'a1', 'a2', 'a3', 'b0', 'b1', 'b2', 'b3', 'a-l', 'b-r', 'p-f', 'f-b'],
+      flows: [{ edge: 'p-f', label: 'a copy' }, { edge: 'f-b', tone: 'good', delay: 0.9 }, { edge: 'a-l', delay: 1.8 }, { edge: 'b-r', tone: 'good', delay: 1.8 }],
+      subs: { fn: '.jux(rev)' },
+      labels: { 'p-f': 'a copy' },
+      code: 'jux',
+    },
+    {
+      title: 'Each ear hears a different note',
+      text: [
+        'Look at one moment. At 0 s the left speaker plays c3 while the right plays bb3. At 0.5 s it is eb3 against g3.',
+        'The two ears never get the same thing at the same time, and the brain hears that difference as space. This is <b>stereo width</b>, from one extra call.',
+      ],
+      focus: ['a0', 'b0', 'spkL', 'spkR'],
+      states: { a0: 'pulse', b0: 'pulse' },
+      metrics: [{ label: 'At 0 s', value: 'c3 | bb3', tone: 'info' }, { label: 'At 0.5 s', value: 'eb3 | g3' }, { label: 'At 1 s', value: 'g3 | eb3' }],
+      takeaway: 'Same notes, different order per ear: the line sounds wide.',
+      code: 'jux',
+    },
+    {
+      title: 'jux takes a function, not a result',
+      text: [
+        'Notice she wrote <code>rev</code> without parentheses. She hands jux the function itself, and jux decides where to use it: on the right-hand copy only.',
+        'Passing a function to another function like this is called a <b>function argument</b>. The next lesson uses the same trick with your own small functions.',
+      ],
+      focus: ['rule', 'fn', 'spkL', 'spkR', 'pat', 'g1', 'g2', 'a0', 'a1', 'a2', 'a3', 'b0', 'b1', 'b2', 'b3'],
+      states: { fn: 'good', spkL: 'good', spkR: 'good', pat: 'good' },
+      takeaway: 'rev flips each cycle. jux(rev) keeps the original on the left and puts the flipped copy on the right.',
+      code: 'jux',
+    },
+  ],
+  quiz: [
+    {
+      q: 'Mara plays s("bd hh sd cp").jux(rev). Which sound starts each cycle in the right speaker?',
+      options: ['cp', 'bd', 'sd', 'Nothing: the right speaker is silent'],
+      answer: 0,
+      why: 'jux sends the changed copy to the right. rev plays the cycle backwards, so the right side goes cp sd hh bd while the left goes bd hh sd cp.',
+    },
+    {
+      q: 'She replaces .jux(rev) with .rev() on the same line. What changes?',
+      options: [
+        'Both speakers now play the reversed line and the original is gone',
+        'Nothing: the two are the same',
+        'The left speaker goes silent',
+        'The line plays twice as fast',
+      ],
+      answer: 0,
+      why: '.rev() replaces the pattern with its reversed version. jux is the part that keeps the original and separates the two by speaker.',
+    },
+  ],
+  readMore: [
+    { title: 'Workshop: Pattern Effects', url: 'https://strudel.cc/workshop/pattern-effects/' },
+    { title: 'Time modifiers', url: 'https://strudel.cc/learn/time-modifiers/' },
+  ],
+});
