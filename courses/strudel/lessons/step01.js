@@ -145,3 +145,120 @@ window.LESSONS.push({
     { title: 'Workshop: First Sounds', url: 'https://strudel.cc/workshop/first-sounds/' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'tempo-with-setcpm',
+  step: 1,
+  title: 'Tempo is cycles per minute',
+  summary: 'Mara wants her set at 140 BPM. One line, setcpm(140/4), makes every cycle shorter, and her pattern text stays as it was.',
+  code: { js: `
+    setcpm(140/4)        // 35 cycles per minute //@cpm
+    s("bd hh sd hh")     // same text as before //@pat
+  ` },
+  groups: [
+    { id: 'g30', label: 'one cycle = 2 s', x: 80, y: 232, w: 800, h: 132, hide: 3 },
+    { id: 'g35', label: 'one cycle ≈ 1.71 s', x: 80, y: 232, w: 686, h: 132, appear: 3 },
+  ],
+  nodes: [
+    { id: 'mara', label: 'Mara', sub: 'wants 140 BPM', kind: 'user', icon: 'user', x: 105, y: 100, w: 160 },
+    { id: 'clock', label: 'Cycle clock', sub: '30 cycles per minute', kind: 'service', icon: 'clock', x: 480, y: 100, w: 220 },
+    { id: 'pat', label: 'Pattern', sub: '"bd hh sd hh"', kind: 'data', icon: 'list', x: 825, y: 100, w: 200 },
+    { id: 'a1', label: 'bd', sub: '0.5 s', kind: 'cell', x: 180, y: 300, w: 150, hide: 3 },
+    { id: 'a2', label: 'hh', sub: '0.5 s', kind: 'cell', x: 380, y: 300, w: 150, hide: 3 },
+    { id: 'a3', label: 'sd', sub: '0.5 s', kind: 'cell', x: 580, y: 300, w: 150, hide: 3 },
+    { id: 'a4', label: 'hh', sub: '0.5 s', kind: 'cell', x: 780, y: 300, w: 150, hide: 3 },
+    { id: 'b1', label: 'bd', sub: '0.43 s', kind: 'cell', x: 166, y: 300, w: 128, appear: 3 },
+    { id: 'b2', label: 'hh', sub: '0.43 s', kind: 'cell', x: 337, y: 300, w: 128, appear: 3 },
+    { id: 'b3', label: 'sd', sub: '0.43 s', kind: 'cell', x: 508, y: 300, w: 128, appear: 3 },
+    { id: 'b4', label: 'hh', sub: '0.43 s', kind: 'cell', x: 679, y: 300, w: 128, appear: 3 },
+    { id: 'bpm', label: 'Beats per minute', sub: '30 cycles × 4 beats = 120 BPM', kind: 'note', x: 480, y: 460, w: 340, appear: 1 },
+  ],
+  edges: [
+    { id: 'm-c', from: 'mara', to: 'clock', label: 'setcpm(140/4)', appear: 2 },
+    { id: 'c-p', from: 'clock', to: 'pat', label: 'each cycle' },
+  ],
+  steps: [
+    {
+      title: 'The default: 30 cycles per minute',
+      text: [
+        'Strudel counts its tempo in <b>cycles per minute</b>, or cpm. The default is 30.',
+        'One minute has 60 seconds, so each cycle lasts 60 ÷ 30 = 2 s. Mara\'s four drum sounds get 0.5 s each.',
+      ],
+      focus: ['clock', 'c-p', 'g30', 'a1', 'a2', 'a3', 'a4'],
+      flows: [{ edge: 'c-p', label: 'cycle', duration: 1.4 }],
+      metrics: [{ label: 'Tempo', value: '30 cpm', tone: 'info' }, { label: 'One cycle', value: '2 s' }, { label: 'Each sound', value: '0.5 s' }],
+      code: 'pat',
+    },
+    {
+      title: 'In beats, that is 120 BPM',
+      text: [
+        'Musicians usually count <b>BPM</b>, beats per minute. Mara hears her four sounds as four beats, so one cycle is one bar of four beats.',
+        '30 cycles × 4 beats = 120 BPM.',
+      ],
+      focus: ['bpm', 'a1', 'a2', 'a3', 'a4'],
+      metrics: [{ label: 'Tempo', value: '30 cpm', tone: 'info' }, { label: 'Beats per cycle', value: '4' }, { label: 'BPM', value: '120' }],
+      code: 'pat',
+    },
+    {
+      title: 'Mara wants 140 BPM',
+      text: [
+        'Her set should run at 140 BPM. She adds a line at the top: <code>setcpm(140/4)</code>. <b>setcpm</b> sets the cycles per minute.',
+        'She lets Strudel do the division: 140 beats ÷ 4 beats per cycle = 35 cycles per minute.',
+      ],
+      focus: ['mara', 'clock', 'm-c'],
+      flows: [{ edge: 'm-c', label: '35 cpm' }],
+      subs: { clock: '35 cycles per minute' },
+      states: { clock: 'pulse' },
+      metrics: [{ label: 'Tempo', value: '35 cpm', tone: 'good' }, { label: 'Beats per cycle', value: '4' }, { label: 'BPM', value: '140', tone: 'good' }],
+      code: 'cpm',
+    },
+    {
+      title: 'Every cycle shrinks to 1.71 s',
+      text: [
+        'More cycles per minute means a shorter <b>cycle length</b>: 60 ÷ 35 ≈ 1.71 s, down from 2 s.',
+        'The four sounds still share the cycle equally, so each one now gets about 0.43 s.',
+      ],
+      focus: ['clock', 'c-p', 'g35', 'b1', 'b2', 'b3', 'b4'],
+      flows: [{ edge: 'c-p', label: 'cycle', duration: 1.2, pause: 0.5 }],
+      subs: { bpm: '35 cycles × 4 beats = 140 BPM' },
+      metrics: [{ label: 'Tempo', value: '35 cpm', tone: 'info' }, { label: 'One cycle', value: '≈ 1.71 s', tone: 'warn' }, { label: 'Each sound', value: '≈ 0.43 s', tone: 'warn' }],
+      takeaway: 'Cycle length in seconds = 60 ÷ cpm.',
+      code: 'cpm',
+    },
+    {
+      title: 'The pattern text did not change',
+      text: [
+        'Look at the drum line: still <code>s("bd hh sd hh")</code>. A pattern only says how to divide a cycle. How long the cycle lasts is the clock\'s job.',
+        'The tempo is <b>global</b>: one clock for everything that plays, so every pattern in the set speeds up together.',
+      ],
+      focus: ['pat', 'clock', 'c-p', 'bpm'],
+      states: { pat: 'good', b1: 'good', b2: 'good', b3: 'good', b4: 'good' },
+      metrics: [{ label: 'Tempo', value: '35 cpm', tone: 'info' }, { label: 'Pattern text', value: 'unchanged', tone: 'good' }],
+      takeaway: 'setcpm(BPM / 4) sets the tempo for music with 4 beats per cycle. Patterns stay as written.',
+      code: ['cpm', 'pat'],
+    },
+  ],
+  quiz: [
+    {
+      q: 'A friend writes setcpm(60) above s("bd sd"). How long is one cycle, and how long does each sound get?',
+      options: [
+        'The cycle is 1 s, each sound 0.5 s',
+        'The cycle is 2 s, each sound 1 s',
+        'The cycle is 60 s, each sound 30 s',
+        'The cycle is 1 s, each sound 1 s',
+      ],
+      answer: 0,
+      why: 'Cycle length = 60 ÷ cpm = 60 ÷ 60 = 1 s. Two sounds share it equally: 0.5 s each.',
+    },
+    {
+      q: 'Mara\'s next track has 4 beats per cycle and should run at 100 BPM. Which line does she need?',
+      options: ['setcpm(100/4)', 'setcpm(100)', 'setcpm(100*4)', 'setcpm(4)'],
+      answer: 0,
+      why: 'setcpm counts cycles, not beats. 100 beats ÷ 4 beats per cycle = 25 cycles per minute. setcpm(100) would be four times too fast.',
+    },
+  ],
+  readMore: [
+    { title: 'Understanding cycles', url: 'https://strudel.cc/understand/cycles/' },
+    { title: 'Workshop: First Sounds', url: 'https://strudel.cc/workshop/first-sounds/' },
+  ],
+});
