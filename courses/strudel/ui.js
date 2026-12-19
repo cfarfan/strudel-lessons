@@ -108,3 +108,15 @@ FR_I18N.courseUi["tr"] = {   // Türkçe
   "land.steps.lede": "Sırayla git: her adım bir öncekinin üstüne kurulur. Her ders yaklaşık dört dakika sürer ve her kod satırı strudel.cc'ye yapıştırılabilir.",
   "land.credit": "Okuma listeleri strudel.cc'deki {roadmap} sayfalarına bağlantı verir; oradan hiçbir şey kopyalanmadı. Strudel, Strudel katkıcılarının özgür yazılımıdır (AGPL-3.0) ve Tidal Cycles'ın bir port'udur. Adım girişleri, dersler ve diyagramlar özgündür ve Strudel projesi tarafından onaylanmış değildir.",
 };
+
+FR_I18N.courseUi["id"] = {   // Bahasa Indonesia
+  "site.title": "{site} · Strudel, dalam Pelajaran Animasi",
+  "brand.sub": "Live coding musik, dalam animasi",
+  "roadmap.name": "Dokumentasi Strudel",
+  "land.kicker": "Strudel · {n} pelajaran animasi",
+  "land.title": "Ketik satu baris, dengar satu beat: buat musik dengan kode",
+  "land.lede": "Strudel adalah alat musik gratis yang berjalan di browser-mu: kamu mengetik pattern dan pattern itu berulang sebagai musik. Siklus, kurung, sample, not, tangga nada, synth, efek, sinyal, dan trik pattern: lihat masing-masing bergerak selagi Mara membangun sebuah track untuk set live-nya. {steps} langkah, {n} diagram yang bergerak, dan kuis singkat setelah setiap pelajaran.",
+  "land.steps.title": "{n} langkah, dari satu kick drum sampai set live",
+  "land.steps.lede": "Ikuti urutannya: tiap langkah dibangun di atas langkah sebelumnya. Tiap pelajaran butuh sekitar empat menit, dan setiap baris kode bisa ditempel ke strudel.cc.",
+  "land.credit": "Daftar bacaan menautkan ke {roadmap} di strudel.cc; tidak ada yang disalin dari sana. Strudel adalah perangkat lunak bebas (AGPL-3.0) karya para kontributor Strudel, sebuah port dari Tidal Cycles. Pengantar langkah, pelajaran, dan diagram adalah karya asli dan tidak didukung secara resmi oleh proyek Strudel.",
+};
