@@ -131,3 +131,124 @@ window.LESSONS.push({
     { title: 'Mini-notation', url: 'https://strudel.cc/learn/mini-notation/' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'every-fourth-cycle',
+  step: 11,
+  title: 'Change one cycle in four',
+  summary: 'Mara adds a drum fill that arrives by itself every 8 seconds: lastOf leaves three cycles alone and changes the fourth.',
+  code: { js: `
+    s("bd hh sd hh")                 // 4 hits per cycle //@loop
+      .lastOf(4, x => x.fast(2))     // 4th cycle: double time //@last
+    // .firstOf(4, x => x.fast(2))   // or the 1st cycle instead //@first
+  ` },
+  groups: [
+    { id: 'g1', label: '4 cycles = 8 s', x: 25, y: 216, w: 910, h: 104 },
+    { id: 'g2', label: 'inside the 4th cycle: 2 s', x: 30, y: 376, w: 900, h: 104, appear: 2, hide: 3 },
+  ],
+  nodes: [
+    { id: 'pat', label: 'Pattern', sub: 's("bd hh sd hh")', kind: 'data', icon: 'list', x: 135, y: 90, w: 200 },
+    { id: 'fn', label: 'Function', sub: '.lastOf(4, x => x.fast(2))', kind: 'service', icon: 'zap', tag: 'function', x: 480, y: 90, w: 260, appear: 1 },
+    { id: 'k0', label: '1st cycle', sub: '4 hits', kind: 'cell', x: 135, y: 270, w: 190 },
+    { id: 'k1', label: '2nd cycle', sub: '4 hits', kind: 'cell', x: 365, y: 270, w: 190 },
+    { id: 'k2', label: '3rd cycle', sub: '4 hits', kind: 'cell', x: 595, y: 270, w: 190 },
+    { id: 'k3', label: '4th cycle', sub: '4 hits', kind: 'cell', x: 825, y: 270, w: 190 },
+    { id: 'z0', label: 'bd', sub: '0.25 s', kind: 'cell', x: 95, y: 430, w: 90, appear: 2, hide: 3 },
+    { id: 'z1', label: 'hh', sub: '0.25 s', kind: 'cell', x: 205, y: 430, w: 90, appear: 2, hide: 3 },
+    { id: 'z2', label: 'sd', sub: '0.25 s', kind: 'cell', x: 315, y: 430, w: 90, appear: 2, hide: 3 },
+    { id: 'z3', label: 'hh', sub: '0.25 s', kind: 'cell', x: 425, y: 430, w: 90, appear: 2, hide: 3 },
+    { id: 'z4', label: 'bd', sub: '0.25 s', kind: 'cell', x: 535, y: 430, w: 90, appear: 2, hide: 3 },
+    { id: 'z5', label: 'hh', sub: '0.25 s', kind: 'cell', x: 645, y: 430, w: 90, appear: 2, hide: 3 },
+    { id: 'z6', label: 'sd', sub: '0.25 s', kind: 'cell', x: 755, y: 430, w: 90, appear: 2, hide: 3 },
+    { id: 'z7', label: 'hh', sub: '0.25 s', kind: 'cell', x: 865, y: 430, w: 90, appear: 2, hide: 3 },
+    { id: 'rule', label: 'Count cycles, change one', sub: '.lastOf(8, x => x.rev()): every 8th cycle backwards, once per 16 s', kind: 'note', x: 480, y: 430, w: 560, appear: 4 },
+  ],
+  edges: [
+    { id: 'p-k', from: 'pat', to: 'k0' },
+    { id: 'p-f', from: 'pat', to: 'fn', label: 'every cycle', appear: 1 },
+    { id: 'f-l', from: 'fn', to: 'k3', label: 'only the 4th', appear: 1, hide: 3 },
+    { id: 'k-z', from: 'k3', to: 'z7', appear: 2, hide: 3 },
+    { id: 'f-f', from: 'fn', to: 'k0', label: 'only the 1st', appear: 3, hide: 4 },
+  ],
+  steps: [
+    {
+      title: 'Four cycles, all alike',
+      text: [
+        'Mara\'s drum loop plays the same 4 hits in every cycle: 16 hits in 8 seconds, with no landmark anywhere.',
+        'Drummers mark the end of a group of bars with a <b>fill</b>: a short, busier variation that says "something new starts now". Mara wants one without touching the keyboard each time.',
+      ],
+      focus: ['pat', 'g1', 'k0', 'k1', 'k2', 'k3', 'p-k'],
+      flows: [{ edge: 'p-k' }],
+      metrics: [{ label: '4 cycles', value: '8 s', tone: 'info' }, { label: 'Hits', value: '16' }],
+      code: 'loop',
+    },
+    {
+      title: 'lastOf(4, …) picks the fourth',
+      text: [
+        '<b>lastOf</b> takes a count and a function. It counts the cycles in groups of 4 and applies the function to the last one of each group only.',
+        'Cycles 1 to 3 pass through untouched. The 4th goes through <code>x =&gt; x.fast(2)</code>, the arrow function form you know from off.',
+      ],
+      focus: ['fn', 'k3', 'p-f', 'f-l'],
+      flows: [{ edge: 'p-f' }, { edge: 'f-l', label: 'fast(2)', tone: 'warn', delay: 0.9 }],
+      states: { k3: 'warn' },
+      subs: { k3: '8 hits' },
+      metrics: [{ label: 'Untouched', value: '3 cycles', tone: 'info' }, { label: 'Changed', value: '1 cycle', tone: 'warn' }],
+      code: 'last',
+    },
+    {
+      title: 'The fill: 8 hits in 2 seconds',
+      text: [
+        'Inside the 4th cycle the loop plays in <b>double time</b>: bd hh sd hh twice, 8 hits of 0.25 s.',
+        'Then the count starts over and three calm cycles follow. The fill comes back every 4 × 2 s = 8 s. A group of 4 cycles now has 4 + 4 + 4 + 8 = 20 hits.',
+      ],
+      focus: ['k3', 'g2', 'z0', 'z1', 'z2', 'z3', 'z4', 'z5', 'z6', 'z7', 'k-z'],
+      flows: [{ edge: 'k-z', tone: 'warn' }],
+      states: { k3: 'warn' },
+      metrics: [{ label: 'Fill every', value: '8 s', tone: 'warn' }, { label: 'Hits per 8 s', value: '20' }],
+      takeaway: 'lastOf(4, f): three cycles as written, the fourth through f.',
+      code: 'last',
+    },
+    {
+      title: 'firstOf(4, …) picks the first',
+      text: [
+        '<b>firstOf</b> is the mirror image: same count, same function, applied to the first cycle of every 4.',
+        'Now the busy cycle opens each group and three calm ones follow. Use lastOf to lead into a change, firstOf to announce one.',
+      ],
+      focus: ['fn', 'k0', 'f-f', 'g1'],
+      flows: [{ edge: 'f-f', label: 'fast(2)', tone: 'warn' }],
+      states: { k0: 'warn' },
+      subs: { fn: '.firstOf(4, x => x.fast(2))', k0: '8 hits', k3: '4 hits' },
+      metrics: [{ label: 'Changed', value: '1st of 4', tone: 'warn' }, { label: 'Hits per 8 s', value: '20' }],
+      code: 'first',
+    },
+    {
+      title: 'Any count, any function',
+      text: [
+        'Both arguments are free. <code>.lastOf(8, x =&gt; x.rev())</code> plays every 8th cycle backwards, once per 16 seconds.',
+        'Listeners feel music in groups of 4 or 8 cycles, called <b>phrases</b>. With one line, Mara\'s loop marks its own phrases while her hands are busy with something else.',
+      ],
+      focus: ['rule', 'fn', 'g1', 'k0', 'k1', 'k2', 'k3'],
+      states: { fn: 'good', pat: 'good', k3: 'warn' },
+      subs: { fn: '.lastOf(n, x => …)', k0: '4 hits', k3: 'changed' },
+      takeaway: 'firstOf and lastOf count cycles and change one of every n. A fill that plays itself.',
+      code: ['last', 'first'],
+    },
+  ],
+  quiz: [
+    {
+      q: 'Mara writes s("bd sd").lastOf(8, x => x.fast(2)) at the default tempo (one cycle = 2 s). How often does the fast cycle come?',
+      options: ['Every 16 s', 'Every 8 s', 'Every 2 s', 'Every 4 s'],
+      answer: 0,
+      why: 'lastOf(8, …) changes one cycle of every 8. Eight cycles of 2 s are 16 s.',
+    },
+    {
+      q: 'She plays s("bd sd").firstOf(3, x => x.fast(2)). How many hits are there in the first 3 cycles?',
+      options: ['8', '6', '12', '10'],
+      answer: 0,
+      why: 'Only the first of every 3 cycles is doubled: 4 hits, then 2, then 2. That makes 8.',
+    },
+  ],
+  readMore: [
+    { title: 'Conditional modifiers', url: 'https://strudel.cc/learn/conditional-modifiers/' },
+  ],
+});
