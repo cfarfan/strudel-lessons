@@ -249,3 +249,131 @@ window.LESSONS.push({
     { title: 'Mini-notation', url: 'https://strudel.cc/learn/mini-notation/' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'euclid-spreads-hits-evenly',
+  step: 3,
+  title: 'Round brackets spread hits evenly',
+  summary: 'Mara wants three kicks in a bar that do not sound square. bd(3,8) spreads 3 hits over 8 steps for her, and one changed number gives a new rhythm.',
+  code: { js: `
+    s("bd(3,8), hh(5,8)")   // (hits, steps) //@line
+      .bank("RolandTR909")
+  ` },
+  groups: [
+    { id: 'ga', label: 'kick · 8 steps of 0.25 s', x: 20, y: 152, w: 920, h: 104 },
+    { id: 'gb', label: 'hi-hat · 8 steps of 0.25 s', x: 20, y: 342, w: 920, h: 104, appear: 3 },
+  ],
+  nodes: [
+    { id: 'pat', label: 'Pattern', sub: '"bd ~ ~ bd ~ ~ bd ~"', kind: 'data', icon: 'list', x: 480, y: 60, w: 300 },
+    { id: 'a1', label: 'bd', sub: 'step 1', kind: 'cell', x: 95, y: 205, w: 90 },
+    { id: 'a2', label: '~', sub: 'step 2', kind: 'cell', x: 205, y: 205, w: 90 },
+    { id: 'a3', label: '~', sub: 'step 3', kind: 'cell', x: 315, y: 205, w: 90 },
+    { id: 'a4', label: 'bd', sub: 'step 4', kind: 'cell', x: 425, y: 205, w: 90 },
+    { id: 'a5', label: '~', sub: 'step 5', kind: 'cell', x: 535, y: 205, w: 90 },
+    { id: 'a6', label: '~', sub: 'step 6', kind: 'cell', x: 645, y: 205, w: 90 },
+    { id: 'a7', label: 'bd', sub: 'step 7', kind: 'cell', x: 755, y: 205, w: 90 },
+    { id: 'a8', label: '~', sub: 'step 8', kind: 'cell', x: 865, y: 205, w: 90 },
+    { id: 'b1', label: 'hh', sub: 'step 1', kind: 'cell', x: 95, y: 395, w: 90, appear: 3 },
+    { id: 'b2', label: '~', sub: 'step 2', kind: 'cell', x: 205, y: 395, w: 90, appear: 3 },
+    { id: 'b3', label: 'hh', sub: 'step 3', kind: 'cell', x: 315, y: 395, w: 90, appear: 3 },
+    { id: 'b4', label: 'hh', sub: 'step 4', kind: 'cell', x: 425, y: 395, w: 90, appear: 3 },
+    { id: 'b5', label: '~', sub: 'step 5', kind: 'cell', x: 535, y: 395, w: 90, appear: 3 },
+    { id: 'b6', label: 'hh', sub: 'step 6', kind: 'cell', x: 645, y: 395, w: 90, appear: 3 },
+    { id: 'b7', label: 'hh', sub: 'step 7', kind: 'cell', x: 755, y: 395, w: 90, appear: 3 },
+    { id: 'b8', label: '~', sub: 'step 8', kind: 'cell', x: 865, y: 395, w: 90, appear: 3 },
+    { id: 'names', label: 'Old rhythms, short names', sub: '(3,8): tresillo · (5,8): cinquillo, both from Cuba', kind: 'note', x: 480, y: 497, w: 460, appear: 4 },
+  ],
+  edges: [
+    { id: 'g1', from: 'a1', to: 'a4', label: '3 steps', bend: 130, appear: 2, hide: 3 },
+    { id: 'g2', from: 'a4', to: 'a7', label: '3 steps', bend: 130, appear: 2, hide: 3 },
+  ],
+  steps: [
+    {
+      title: 'Three kicks, typed by hand',
+      text: [
+        'Four kicks per bar sound square. Mara wants three, spaced so the beat leans forward. She divides the cycle into 8 <b>steps</b> of 0.25 s and types every one.',
+        '<code>"bd ~ ~ bd ~ ~ bd ~"</code> works, but she has to count rests, and one slip breaks the rhythm.',
+      ],
+      focus: ['pat', 'ga', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8'],
+      metrics: [{ label: 'Steps', value: '8', tone: 'info' }, { label: 'Each step', value: '0.25 s' }, { label: 'Typed items', value: '8', tone: 'warn' }],
+    },
+    {
+      title: 'bd(3,8) writes the same thing',
+      text: [
+        'Round brackets after a sound make a <b>Euclidean rhythm</b>. The first number is how many hits, the second is how many steps.',
+        '<code>bd(3,8)</code> means: 3 kicks, spread over 8 steps. Strudel places the rests. The result is the pattern she typed by hand.',
+      ],
+      focus: ['pat', 'a1', 'a4', 'a7'],
+      subs: { pat: '"bd(3,8)"' },
+      states: { a1: 'good', a4: 'good', a7: 'good' },
+      metrics: [{ label: 'Hits', value: '3', tone: 'good' }, { label: 'Steps', value: '8', tone: 'info' }, { label: 'Each step', value: '0.25 s' }],
+      code: 'line',
+    },
+    {
+      title: 'As even as 3 into 8 can be',
+      text: [
+        'Eight steps cannot be cut into three equal parts. So the hits are spread <b>as evenly as possible</b>: the gaps are 3 steps, 3 steps and 2 steps.',
+        'The kicks start at 0 s, 0.75 s and 1.5 s. That short last gap is what makes the rhythm push forward.',
+      ],
+      focus: ['a1', 'a4', 'a7', 'g1', 'g2'],
+      flows: [{ edge: 'g1' }, { edge: 'g2', delay: 0.9 }],
+      subs: { a1: 'at 0 s', a4: 'at 0.75 s', a7: 'at 1.5 s' },
+      states: { a1: 'good', a4: 'good', a7: 'good' },
+      metrics: [{ label: 'Gaps', value: '3 + 3 + 2 steps' }, { label: 'In seconds', value: '0.75 + 0.75 + 0.5', tone: 'info' }],
+      takeaway: 'x(hits, steps): the hits are spread over the steps as evenly as they can be.',
+      code: 'line',
+    },
+    {
+      title: 'Change one number, get a new rhythm',
+      text: [
+        'For the hi-hat she adds a comma and <code>hh(5,8)</code>: 5 hits over the same 8 steps. They fall on steps 1, 3, 4, 6 and 7.',
+        'Both rows use the same <b>step grid</b> of 0.25 s, so kick and hat lock together. Every kick has a hat on top of it.',
+      ],
+      focus: ['pat', 'gb', 'b1', 'b3', 'b4', 'b6', 'b7'],
+      subs: { pat: '"bd(3,8), hh(5,8)"' },
+      states: { b1: 'good', b3: 'good', b4: 'good', b6: 'good', b7: 'good', a1: 'good', a4: 'good', a7: 'good' },
+      metrics: [{ label: 'Kick', value: '3 of 8 steps' }, { label: 'Hi-hat', value: '5 of 8 steps', tone: 'good' }, { label: 'Hits per cycle', value: '8' }],
+      code: 'line',
+    },
+    {
+      title: 'One short notation, many classic rhythms',
+      text: [
+        'These patterns are much older than computers. Three over eight is the Cuban <b>tresillo</b>; five over eight is the cinquillo.',
+        'Many traditional rhythms from around the world turn out to be some number of hits spread evenly over some number of steps. Mara can try them by changing two numbers.',
+      ],
+      focus: ['names', 'ga', 'gb'],
+      states: { a1: 'good', a4: 'good', a7: 'good', b1: 'good', b3: 'good', b4: 'good', b6: 'good', b7: 'good', pat: 'good' },
+      metrics: [{ label: '(3,8)', value: 'tresillo' }, { label: '(5,8)', value: 'cinquillo' }, { label: 'Typed numbers', value: '2 per rhythm', tone: 'good' }],
+      takeaway: 'Pick how many hits and how many steps. Strudel spaces them for you.',
+      code: 'line',
+    },
+  ],
+  quiz: [
+    {
+      q: 'At the default tempo (cycle = 2 s), when do the two claps of s("cp(2,8)") start?',
+      options: [
+        'At 0 s and 1 s: steps 1 and 5, as far apart as possible',
+        'At 0 s and 0.25 s: the first two steps',
+        'At 0.5 s and 1.5 s: on beats 2 and 4',
+        'At 0 s and 2 s: one per cycle boundary',
+      ],
+      answer: 0,
+      why: 'Two hits spread evenly over 8 steps are 4 steps apart. Each step is 0.25 s, so the claps start at 0 s and 1 s.',
+    },
+    {
+      q: 'Which pattern has its kicks at the same moments as s("bd(4,8)")?',
+      options: [
+        's("bd*4"): a kick every 0.5 s',
+        's("bd*8"): a kick on every step',
+        's("bd(3,8)") with one extra kick at the end',
+        's("[bd bd bd bd] ~"): four kicks in the first half',
+      ],
+      answer: 0,
+      why: 'Four hits spread evenly over 8 steps land on every second step: 0, 0.5, 1 and 1.5 s. That is the same timing as four equal kicks.',
+    },
+  ],
+  readMore: [
+    { title: 'Mini-notation', url: 'https://strudel.cc/learn/mini-notation/' },
+    { title: 'Toussaint (2005), The Euclidean Algorithm Generates Traditional Musical Rhythms', url: 'https://cgm.cs.mcgill.ca/~godfried/publications/banff.pdf' },
+  ],
+});
