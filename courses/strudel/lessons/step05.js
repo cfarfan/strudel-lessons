@@ -130,3 +130,125 @@ window.LESSONS.push({
     { title: 'Understanding pitch', url: 'https://strudel.cc/understand/pitch/' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'at-stretches-bang-repeats',
+  step: 5,
+  title: '@ stretches a note, ! repeats it',
+  summary: 'Mara wants one long c before a short e flat. Three characters that look alike, @, ! and *, give her three different rhythms from the same two notes.',
+  code: { js: `
+    note("c@3 eb")      // one long c (1.5 s), then eb (0.5 s) //@at
+    // note("c!3 eb")   c c c eb: four notes of 0.5 s //@bang
+    // note("c*3 eb")   three quick c in 1 s, then eb for 1 s //@star
+  ` },
+  nodes: [
+    { id: 'p0', label: '"c eb"', sub: 'equal shares', kind: 'data', icon: 'list', tag: 'pattern', x: 130, y: 130, w: 200, hide: 1 },
+    { id: 'z1', label: 'c', sub: '1 s', kind: 'cell', x: 475, y: 130, w: 270, hide: 1 },
+    { id: 'z2', label: 'eb', sub: '1 s', kind: 'cell', x: 765, y: 130, w: 270, hide: 1 },
+
+    { id: 'pa', label: '"c@3 eb"', sub: '@ stretches', kind: 'data', icon: 'list', tag: 'pattern', x: 130, y: 130, w: 200, appear: 1 },
+    { id: 'a1', label: 'c', sub: '1.5 s', kind: 'cell', x: 545, y: 130, w: 410, appear: 1 },
+    { id: 'a2', label: 'eb', sub: '0.5 s', kind: 'cell', x: 835, y: 130, w: 130, appear: 1 },
+
+    { id: 'pb', label: '"c!3 eb"', sub: '! repeats', kind: 'data', icon: 'list', tag: 'pattern', x: 130, y: 280, w: 200, appear: 2 },
+    { id: 'b1', label: 'c', sub: '0.5 s', kind: 'cell', x: 405, y: 280, w: 124, appear: 2 },
+    { id: 'b2', label: 'c', sub: '0.5 s', kind: 'cell', x: 545, y: 280, w: 124, appear: 2 },
+    { id: 'b3', label: 'c', sub: '0.5 s', kind: 'cell', x: 685, y: 280, w: 124, appear: 2 },
+    { id: 'b4', label: 'eb', sub: '0.5 s', kind: 'cell', x: 835, y: 280, w: 124, appear: 2 },
+
+    { id: 'pc', label: '"c*3 eb"', sub: '* speeds up', kind: 'data', icon: 'list', tag: 'pattern', x: 130, y: 430, w: 200, appear: 3 },
+    { id: 'c1', label: 'c', sub: '0.33 s', kind: 'cell', x: 381, y: 430, w: 78, appear: 3 },
+    { id: 'c2', label: 'c', sub: '0.33 s', kind: 'cell', x: 475, y: 430, w: 78, appear: 3 },
+    { id: 'c3', label: 'c', sub: '0.33 s', kind: 'cell', x: 569, y: 430, w: 78, appear: 3 },
+    { id: 'c4', label: 'eb', sub: '1 s', kind: 'cell', x: 765, y: 430, w: 270, appear: 3 },
+  ],
+  edges: [
+    { id: 'p0-z', from: 'p0', to: 'z1', hide: 1 },
+    { id: 'pa-a', from: 'pa', to: 'a1', appear: 1 },
+    { id: 'pb-b', from: 'pb', to: 'b1', appear: 2 },
+    { id: 'pc-c', from: 'pc', to: 'c1', appear: 3 },
+  ],
+  steps: [
+    {
+      title: 'Two notes, one second each',
+      text: [
+        'Mara tries a two-note figure: <code>note("c eb")</code>. Notes in a row get an <b>equal share</b> of the 2 s cycle, so c lasts 1 s and eb lasts 1 s.',
+        'She wants something else: a long c, then a short eb at the very end.',
+      ],
+      focus: ['p0', 'z1', 'z2', 'p0-z'],
+      flows: [{ edge: 'p0-z', label: 'c eb' }],
+      metrics: [{ label: 'One cycle', value: '2 s', tone: 'info' }, { label: 'c', value: '1 s' }, { label: 'eb', value: '1 s' }],
+    },
+    {
+      title: '@ stretches: one long note',
+      text: [
+        '<code>c@3</code> gives c a <b>weight</b> of 3: it takes 3 times as much room as a plain note. The cycle now has 3 + 1 = 4 parts of 0.5 s.',
+        'c gets 3 of them and sounds once, for 1.5 s. eb gets the last 0.5 s.',
+      ],
+      focus: ['pa', 'a1', 'a2', 'pa-a'],
+      flows: [{ edge: 'pa-a', label: 'c@3' }],
+      states: { a1: 'good' },
+      metrics: [{ label: 'Parts', value: '3 + 1 = 4' }, { label: 'c', value: '3 × 0.5 = 1.5 s', tone: 'good' }, { label: 'eb', value: '0.5 s' }],
+      takeaway: '@ makes one note longer. It is still struck once.',
+      code: 'at',
+    },
+    {
+      title: '! repeats: the same note again',
+      text: [
+        'Change one character: <code>c!3</code>. The <b>!</b> writes the note 3 times, so <code>"c!3 eb"</code> is the same as <code>"c c c eb"</code>.',
+        'The cycle has the same 4 parts of 0.5 s, but now c is struck three times instead of held.',
+      ],
+      focus: ['pb', 'b1', 'b2', 'b3', 'b4', 'pb-b'],
+      flows: [{ edge: 'pb-b', label: 'c c c' }],
+      states: { b1: 'good', b2: 'good', b3: 'good' },
+      metrics: [{ label: 'Notes heard', value: '4', tone: 'info' }, { label: 'Each', value: '0.5 s' }],
+      code: 'bang',
+    },
+    {
+      title: '* speeds up inside the slot',
+      text: [
+        'You already know <code>*</code>. In <code>"c*3 eb"</code> there are only two slots of 1 s, and c plays 3 times <b>inside its own slot</b>: 1 / 3 = 0.33 s each.',
+        'So the three c are quick, and eb keeps a full second.',
+      ],
+      focus: ['pc', 'c1', 'c2', 'c3', 'c4', 'pc-c'],
+      flows: [{ edge: 'pc-c', label: 'c*3' }],
+      states: { c1: 'good', c2: 'good', c3: 'good' },
+      metrics: [{ label: 'Slots', value: '2 × 1 s', tone: 'info' }, { label: 'Each c', value: '0.33 s' }, { label: 'eb', value: '1 s' }],
+      code: 'star',
+    },
+    {
+      title: 'One character, three rhythms',
+      text: [
+        'Read the three rows from top to bottom. The notes are the same, c and eb, and only one character changed.',
+        '<code>@</code> and <code>!</code> take room from the neighbours. <code>*</code> never does: it only fills its own slot faster. Mara keeps the <b>long c</b> of the top row.',
+      ],
+      focus: ['pa', 'pb', 'pc', 'a1', 'a2', 'b1', 'b2', 'b3', 'b4', 'c1', 'c2', 'c3', 'c4'],
+      states: { pa: 'good', a1: 'good', a2: 'good' },
+      metrics: [{ label: 'c@3', value: '1 long c' }, { label: 'c!3', value: '3 c of 0.5 s' }, { label: 'c*3', value: '3 c of 0.33 s' }],
+      takeaway: '@ stretches one note. ! repeats it in new slots. * repeats it inside its slot.',
+      code: ['at', 'bang', 'star'],
+    },
+  ],
+  quiz: [
+    {
+      q: 'Mara writes note("g@2 c eb"). How long does g sound in a 2 s cycle?',
+      options: ['1 s', '0.67 s', '0.5 s', '2 s'],
+      answer: 0,
+      why: 'Weights add up to 2 + 1 + 1 = 4 parts of 0.5 s. g has weight 2, so it lasts 2 × 0.5 = 1 s.',
+    },
+    {
+      q: 'What does s("hh!4 sd") play in one 2 s cycle?',
+      options: [
+        'Five hits of 0.4 s each: four hi-hats, then a snare',
+        'Four quick hi-hats in the first second, then a snare for 1 s',
+        'One hi-hat lasting 1.6 s, then a snare for 0.4 s',
+      ],
+      answer: 0,
+      why: '! repeats the sound in new slots: hh hh hh hh sd is five equal slots, and 2 s / 5 = 0.4 s. Four quick ones in half the cycle would be hh*4.',
+    },
+  ],
+  readMore: [
+    { title: 'Mini-notation', url: 'https://strudel.cc/learn/mini-notation/' },
+    { title: 'Workshop: First Notes', url: 'https://strudel.cc/workshop/first-notes/' },
+  ],
+});
