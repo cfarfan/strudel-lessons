@@ -134,3 +134,156 @@ window.LESSONS.push({
     { title: 'Workshop: Recap', url: 'https://strudel.cc/workshop/recap/' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'a-live-set-in-small-moves',
+  step: 13,
+  title: 'A live set is small moves, one at a time',
+  summary: 'Mara plays her 20-minute set with three lines of code and a handful of tiny edits: bring a part in, open a filter, mute a part, and stop. One change per Ctrl+Enter keeps every mistake easy to undo.',
+  code: { js: `
+    $: s("bd*4, [~ cp]*2, [~ hh]*4").bank("RolandTR909") //@drums
+    $: note("c2 c3 eb2 g2").s("sawtooth").lpf(800)       //@bass
+    $: n("0 2 4 7").scale("C4:minor").s("piano")         //@mel
+    // _$: mutes a line. One change at a time.           //@keys
+  ` },
+  nodes: [
+    { id: 'mara', label: 'Mara', sub: 'one edit', kind: 'user', icon: 'user', x: 95, y: 270, w: 150 },
+    { id: 'editor', label: 'Code editor', sub: '3 lines of code', kind: 'app', icon: 'code', tag: 'REPL', x: 335, y: 270, w: 170 },
+    { id: 'drums', label: 'Drums', sub: '_$: muted', kind: 'data', icon: 'list', x: 590, y: 110, w: 220 },
+    { id: 'bass', label: 'Bass', sub: '_$: muted', kind: 'data', icon: 'list', x: 590, y: 270, w: 220 },
+    { id: 'mel', label: 'Melody', sub: '$: piano, C minor', kind: 'data', icon: 'list', x: 590, y: 430, w: 220 },
+    { id: 'out', label: 'Speakers', sub: 'the room', kind: 'infra', icon: 'speaker', tag: 'audio', x: 865, y: 270, w: 150 },
+    { id: 'undo', label: 'Sounds wrong?', sub: 'Ctrl+Z, then Ctrl+Enter: the last version is back', kind: 'note', x: 220, y: 450, w: 400, appear: 5 },
+    { id: 'recap', label: 'You can now', sub: 'write patterns · pick sounds and notes · shape them with effects · transform them · change it all live', kind: 'note', x: 220, y: 90, w: 400, appear: 6 },
+  ],
+  edges: [
+    { id: 'm-e', from: 'mara', to: 'editor' },
+    { id: 'e-d', from: 'editor', to: 'drums' },
+    { id: 'e-b', from: 'editor', to: 'bass' },
+    { id: 'e-m', from: 'editor', to: 'mel' },
+    { id: 'd-o', from: 'drums', to: 'out' },
+    { id: 'b-o', from: 'bass', to: 'out' },
+    { id: 'ml-o', from: 'mel', to: 'out' },
+  ],
+  steps: [
+    {
+      title: 'The whole set fits on one screen',
+      text: [
+        'Tonight\'s 20 minutes are three lines: drums, bass and melody, all in C minor. Mara does not write new music on stage. She steers what is already there.',
+        'She starts with drums and bass muted by <code>_$:</code> and only the piano melody playing. Her plan is a list of small edits, each one a <b>move</b>.',
+      ],
+      focus: ['mara', 'editor', 'mel', 'out', 'e-m', 'ml-o'],
+      flows: [{ edge: 'e-m' }, { edge: 'ml-o', label: 'melody', tone: 'good', delay: 0.8 }],
+      states: { mel: 'good' },
+      metrics: [{ label: 'Set time', value: '0:00', tone: 'info' }, { label: 'Parts playing', value: '1 of 3' }],
+      code: 'mel',
+    },
+    {
+      title: 'Move 1: bring in the drums',
+      text: [
+        'At minute 2 she deletes one character, the underscore in front of the drum line, and presses Ctrl+Enter.',
+        'Within about 0.15 s the kick, clap and hi-hat join, in time with the melody. Turning <code>_$:</code> into <code>$:</code> is an <b>unmute</b>: the smallest move there is.',
+      ],
+      focus: ['mara', 'editor', 'drums', 'out', 'm-e', 'e-d', 'd-o'],
+      flows: [{ edge: 'm-e', label: 'delete _' }, { edge: 'e-d', delay: 0.8 }, { edge: 'd-o', label: 'drums', tone: 'good', delay: 1.6 }],
+      states: { drums: 'good', mel: 'good' },
+      subs: { drums: '$: TR-909 kit' },
+      metrics: [{ label: 'Set time', value: '2:00', tone: 'info' }, { label: 'Parts playing', value: '2 of 3' }],
+      code: 'drums',
+    },
+    {
+      title: 'Move 2: add the bass',
+      text: [
+        'At minute 5 she does the same on the second line. The sawtooth bass enters under a low-pass filter at 800 Hz, so it sounds dark and round.',
+        'All three parts now play. One part on top of another is a <b>layer</b>, and adding them one by one is how a set grows.',
+      ],
+      focus: ['mara', 'editor', 'bass', 'out', 'm-e', 'e-b', 'b-o'],
+      flows: [{ edge: 'm-e', label: 'delete _' }, { edge: 'e-b', delay: 0.8 }, { edge: 'b-o', label: 'bass', tone: 'good', delay: 1.6 }],
+      states: { drums: 'good', bass: 'good', mel: 'good' },
+      subs: { bass: '$: sawtooth, lpf 800' },
+      metrics: [{ label: 'Set time', value: '5:00', tone: 'info' }, { label: 'Parts playing', value: '3 of 3', tone: 'good' }],
+      code: 'bass',
+    },
+    {
+      title: 'Move 3: open the filter',
+      text: [
+        'At minute 9 the room needs more energy. She changes one number: <code>.lpf(800)</code> becomes <code>.lpf(2000)</code>.',
+        'No new part, no new notes. The bass just gets brighter, and everybody feels the lift. Changing one value of a running pattern is a <b>tweak</b>.',
+      ],
+      focus: ['mara', 'editor', 'bass', 'out', 'm-e', 'e-b', 'b-o'],
+      flows: [{ edge: 'm-e', label: '800 → 2000' }, { edge: 'e-b', delay: 0.8 }, { edge: 'b-o', label: 'brighter', tone: 'good', delay: 1.6 }],
+      states: { bass: 'pulse', drums: 'good', mel: 'good' },
+      subs: { bass: '$: sawtooth, lpf 2000' },
+      metrics: [{ label: 'Set time', value: '9:00', tone: 'info' }, { label: 'Bass filter', value: '2000 Hz', tone: 'good' }],
+      code: 'bass',
+    },
+    {
+      title: 'Move 4: mute a part',
+      text: [
+        'At minute 13 she types the underscore back in front of the drums. The beat drops out, and bass and melody float alone.',
+        'This quiet stretch is a <b>breakdown</b>. Taking a part away is as strong a move as adding one, and the line stays in the editor, ready to return.',
+      ],
+      focus: ['mara', 'editor', 'drums', 'out', 'm-e', 'e-d'],
+      flows: [{ edge: 'm-e', label: 'type _' }, { edge: 'e-d', tone: 'warn', delay: 0.8 }, { edge: 'b-o', tone: 'good', delay: 1.6 }, { edge: 'ml-o', tone: 'good', delay: 1.6 }],
+      states: { drums: 'warn', bass: 'good', mel: 'good' },
+      subs: { drums: '_$: muted' },
+      metrics: [{ label: 'Set time', value: '13:00', tone: 'info' }, { label: 'Parts playing', value: '2 of 3', tone: 'warn' }],
+      code: ['drums', 'keys'],
+    },
+    {
+      title: 'One change per Ctrl+Enter',
+      text: [
+        'At minute 16 she tries <code>C4:major</code> on the melody. It clashes with the bass at once: the melody now plays e where the bass plays eb.',
+        'Because it was her only change, the fix is obvious: Ctrl+Z, Ctrl+Enter, and the old version is back. This habit is her <b>safety net</b>.',
+      ],
+      focus: ['mara', 'editor', 'mel', 'undo', 'm-e', 'e-m'],
+      flows: [{ edge: 'm-e', label: 'Ctrl+Z' }, { edge: 'e-m', label: 'Ctrl+Enter', tone: 'good', delay: 0.8 }],
+      states: { mel: 'bad', bass: 'good', drums: 'warn' },
+      subs: { mel: 'C4:major? undo' },
+      metrics: [{ label: 'Set time', value: '16:00', tone: 'info' }, { label: 'Changes to undo', value: '1', tone: 'good' }],
+      takeaway: 'One change, Ctrl+Enter, listen. Then a mistake is always one Ctrl+Z away.',
+      code: ['mel', 'keys'],
+    },
+    {
+      title: 'Ctrl+. and that is the set',
+      text: [
+        'At minute 20 she presses Ctrl+. and the room goes quiet. Three lines, five moves, twenty minutes.',
+        'You know everything she used: patterns and cycles, samples, notes, synths, effects, pattern functions, and a scheduler that lets you change it all live. That is <b>live coding</b>. Open strudel.cc and play.',
+      ],
+      focus: ['mara', 'editor', 'drums', 'bass', 'mel', 'out', 'recap'],
+      states: { mara: 'good', editor: 'good', drums: 'good', bass: 'good', mel: 'good', out: 'good' },
+      subs: { mel: '$: piano, C minor', out: 'silence', drums: '$: TR-909 kit' },
+      metrics: [{ label: 'Set time', value: '20:00', tone: 'good' }, { label: 'Lines of code', value: '3' }, { label: 'Moves', value: '5' }],
+      takeaway: 'A live set is a short text and a few small, reversible moves.',
+      code: 'keys',
+    },
+  ],
+  quiz: [
+    {
+      q: 'Mara changes the drum pattern, the bass notes and the melody scale, then presses Ctrl+Enter once. It sounds wrong. What is her problem?',
+      options: [
+        'She cannot tell which of the three changes caused it',
+        'Strudel only applies the first change of each Ctrl+Enter',
+        'Three changes at once make the scheduler lose time',
+        'Ctrl+Z no longer works after Ctrl+Enter',
+      ],
+      answer: 0,
+      why: 'All three changes take effect together, so any of them could be the cause. With one change per Ctrl+Enter, the last edit is always the suspect and one undo fixes it.',
+    },
+    {
+      q: 'She wants the bass silent for the next 8 seconds and then back exactly as it was. What is the smallest move?',
+      options: [
+        'Type _ in front of its $: and press Ctrl+Enter, then delete the _ later',
+        'Delete the bass line and retype it later',
+        'Press Ctrl+. and then Ctrl+Enter',
+        'Change its notes to rests one by one',
+      ],
+      answer: 0,
+      why: '_$: mutes one pattern and leaves its code in place. Removing the underscore brings it back unchanged. Ctrl+. would stop every part.',
+    },
+  ],
+  readMore: [
+    { title: 'Workshop: Recap', url: 'https://strudel.cc/workshop/recap/' },
+    { title: 'The Strudel REPL', url: 'https://strudel.cc/' },
+  ],
+});
