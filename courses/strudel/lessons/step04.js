@@ -245,3 +245,130 @@ window.LESSONS.push({
     { title: 'Workshop: First Sounds', url: 'https://strudel.cc/workshop/first-sounds/' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'chop-a-break-into-pieces',
+  step: 4,
+  title: 'Cut a long sample into playable pieces',
+  summary: 'Mara has a recorded drum break and wants her own rhythm out of it. slice cuts the recording into 8 numbered pieces, and a number pattern plays them in a new order.',
+  code: { js: `
+    samples('github:tidalcycles/dirt-samples')
+    s("breaks165").slice(8, "0 3 2 1 4 7 6 5")   // new order //@slice
+  ` },
+  groups: [
+    { id: 'gb', label: 'the recording, cut into 8 equal pieces', x: 20, y: 150, w: 920, h: 116, appear: 1 },
+    { id: 'gc', label: 'one cycle = 2 s', x: 20, y: 320, w: 920, h: 116, appear: 2 },
+  ],
+  nodes: [
+    { id: 'brk', label: 'breaks165', sub: 'one long drum recording', kind: 'data', icon: 'wave', tag: 'sample', x: 170, y: 65, w: 250 },
+    { id: 'cut', label: '.slice(8, "…")', sub: 'cuts, then plays by number', kind: 'service', icon: 'scissors', tag: 'function', x: 650, y: 65, w: 270, appear: 1 },
+    { id: 'b0', label: '0', sub: 'piece', kind: 'cell', x: 95, y: 215, w: 90, appear: 1 },
+    { id: 'b1', label: '1', sub: 'piece', kind: 'cell', x: 205, y: 215, w: 90, appear: 1 },
+    { id: 'b2', label: '2', sub: 'piece', kind: 'cell', x: 315, y: 215, w: 90, appear: 1 },
+    { id: 'b3', label: '3', sub: 'piece', kind: 'cell', x: 425, y: 215, w: 90, appear: 1 },
+    { id: 'b4', label: '4', sub: 'piece', kind: 'cell', x: 535, y: 215, w: 90, appear: 1 },
+    { id: 'b5', label: '5', sub: 'piece', kind: 'cell', x: 645, y: 215, w: 90, appear: 1 },
+    { id: 'b6', label: '6', sub: 'piece', kind: 'cell', x: 755, y: 215, w: 90, appear: 1 },
+    { id: 'b7', label: '7', sub: 'piece', kind: 'cell', x: 865, y: 215, w: 90, appear: 1 },
+    { id: 'c0', label: '0', sub: 'at 0 s', kind: 'cell', x: 95, y: 385, w: 90, appear: 2 },
+    { id: 'c1', label: '3', sub: 'at 0.25 s', kind: 'cell', x: 205, y: 385, w: 90, appear: 2 },
+    { id: 'c2', label: '2', sub: 'at 0.5 s', kind: 'cell', x: 315, y: 385, w: 90, appear: 2 },
+    { id: 'c3', label: '1', sub: 'at 0.75 s', kind: 'cell', x: 425, y: 385, w: 90, appear: 2 },
+    { id: 'c4', label: '4', sub: 'at 1 s', kind: 'cell', x: 535, y: 385, w: 90, appear: 2 },
+    { id: 'c5', label: '7', sub: 'at 1.25 s', kind: 'cell', x: 645, y: 385, w: 90, appear: 2 },
+    { id: 'c6', label: '6', sub: 'at 1.5 s', kind: 'cell', x: 755, y: 385, w: 90, appear: 2 },
+    { id: 'c7', label: '5', sub: 'at 1.75 s', kind: 'cell', x: 865, y: 385, w: 90, appear: 2 },
+    { id: 'tip', label: 'The order is a normal pattern', sub: 'rests, brackets and * work: "0 ~ 0 3 [4 4] 7 6 ~"', kind: 'note', x: 480, y: 492, w: 460, appear: 4 },
+  ],
+  edges: [
+    { id: 'b-c', from: 'brk', to: 'cut', label: 'cut in 8', appear: 1 },
+    { id: 'x3', from: 'b3', to: 'c1', appear: 3, hide: 4 },
+    { id: 'x1', from: 'b1', to: 'c3', appear: 3, hide: 4 },
+  ],
+  steps: [
+    {
+      title: 'One long recording',
+      text: [
+        'From the sample library Mara loads <code>breaks165</code>, a <b>drum break</b>: a drummer playing a full pattern of kicks, snares and hats, recorded as one long sample.',
+        '<code>s("breaks165")</code> starts that recording from its beginning once per cycle. She can only take the drummer\'s rhythm as it is.',
+      ],
+      focus: ['brk'],
+      states: { brk: 'pulse' },
+      metrics: [{ label: 'Samples', value: '1' }, { label: 'Pieces she can play', value: '1', tone: 'warn' }],
+    },
+    {
+      title: 'slice(8) cuts it into 8 pieces',
+      text: [
+        'She chains <code>.slice(8, …)</code>. The first argument says how many equal pieces to cut. Each piece is a <b>slice</b>, and the slices are numbered from 0 to 7.',
+        'Slice 0 is the first eighth of the recording, slice 7 the last.',
+      ],
+      focus: ['brk', 'cut', 'b-c', 'gb', 'b0', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7'],
+      flows: [{ edge: 'b-c' }],
+      metrics: [{ label: 'Pieces', value: '8', tone: 'good' }, { label: 'Numbered', value: '0 to 7', tone: 'info' }],
+      code: 'slice',
+    },
+    {
+      title: 'A number pattern picks the order',
+      text: [
+        'The second argument is a pattern of slice numbers: <code>"0 3 2 1 4 7 6 5"</code>. This is the <b>playing order</b>.',
+        'Eight numbers share the 2 s cycle, so there are eight slots of 0.25 s. Each slot plays the slice whose number stands there.',
+      ],
+      focus: ['cut', 'gc', 'c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7'],
+      states: { c0: 'pulse', c1: 'pulse', c2: 'pulse', c3: 'pulse', c4: 'pulse', c5: 'pulse', c6: 'pulse', c7: 'pulse' },
+      metrics: [{ label: 'Slots per cycle', value: '8', tone: 'info' }, { label: 'Each slot', value: '0.25 s' }],
+      code: 'slice',
+    },
+    {
+      title: 'Slices 1 and 3 trade places',
+      text: [
+        'Follow two pieces. Slice 3 now plays in the second slot, at 0.25 s. Slice 1 plays in the fourth slot, at 0.75 s. They have <b>swapped</b>.',
+        'Slices 5 and 7 swap in the same way. The drum sounds are the drummer\'s, but the rhythm is now Mara\'s.',
+      ],
+      focus: ['b1', 'b3', 'c1', 'c3', 'x1', 'x3'],
+      flows: [{ edge: 'x3', label: 'slice 3', tone: 'good' }, { edge: 'x1', label: 'slice 1', tone: 'info', delay: 0.5 }],
+      states: { b3: 'good', c1: 'good', b1: 'warn', c3: 'warn' },
+      metrics: [{ label: 'Slice 3 plays at', value: '0.25 s', tone: 'good' }, { label: 'Slice 1 plays at', value: '0.75 s', tone: 'warn' }],
+      takeaway: 'slice(8, "…"): cut into 8, then play the pieces in the order of the numbers.',
+      code: 'slice',
+    },
+    {
+      title: 'The numbers are mini-notation',
+      text: [
+        'The order is written in double quotes, so everything from the earlier steps works here: a number can repeat, a <code>~</code> leaves a hole, brackets squeeze two slices into one slot.',
+        'One recording has become a small <b>drum kit</b> of 8 sounds that Mara plays by number.',
+      ],
+      focus: ['tip', 'gc'],
+      states: { c0: 'good', c1: 'good', c2: 'good', c3: 'good', c4: 'good', c5: 'good', c6: 'good', c7: 'good' },
+      metrics: [{ label: 'Samples', value: '1' }, { label: 'Pieces she can play', value: '8', tone: 'good' }],
+      takeaway: 'A long sample plus slice gives you pieces to pattern like any other sound.',
+      code: 'slice',
+    },
+  ],
+  quiz: [
+    {
+      q: 'Mara plays s("breaks165").slice(4, "3 2 1 0"). What does she hear in one cycle?',
+      options: [
+        'The four quarters of the break in reverse order, each quarter itself playing forwards',
+        'The whole recording played backwards, like a tape in reverse',
+        'Only the last quarter of the break, four times',
+        'The break at four times its speed',
+      ],
+      answer: 0,
+      why: 'slice cuts the sample into numbered pieces and the pattern sets their order. The order changes; the audio inside each piece does not.',
+    },
+    {
+      q: 'At the default tempo (cycle = 2 s), what does s("breaks165").slice(8, "0 0 0 0") play?',
+      options: [
+        'The first eighth of the break four times, once every 0.5 s',
+        'The first half of the break, because four pieces are played',
+        'The first eighth once, then silence',
+        'All eight pieces in order, twice as fast',
+      ],
+      answer: 0,
+      why: 'The first number is how many pieces to cut; the pattern decides which piece plays in each slot. Four items mean four slots of 0.5 s, all playing slice 0.',
+    },
+  ],
+  readMore: [
+    { title: 'Samples', url: 'https://strudel.cc/learn/samples/' },
+  ],
+});
