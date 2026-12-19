@@ -252,3 +252,144 @@ window.LESSONS.push({
     { title: 'Conditional modifiers', url: 'https://strudel.cc/learn/conditional-modifiers/' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'struct-and-mask',
+  step: 11,
+  title: 'A stencil over a pattern: struct and mask',
+  summary: 'Mara lays a second, very simple pattern over her chord like a stencil: struct gives the chord a rhythm, mask switches whole cycles on and off.',
+  code: { js: `
+    note("[c3,eb3,g3]").s("piano")   // one held chord per cycle //@chord
+      .struct("x ~ x x")             // hit, rest, hit, hit //@struct
+      .mask("<1 0>")                 // one cycle on, one off //@mask
+  ` },
+  groups: [
+    { id: 'g1', label: 'one cycle = 2 s', x: 245, y: 40, w: 690, h: 410, hide: 3 },
+    { id: 'g2', label: 'two cycles = 4 s', x: 245, y: 40, w: 690, h: 410, appear: 3 },
+  ],
+  nodes: [
+    { id: 'pat', label: 'Pattern', sub: 'note("[c3,eb3,g3]")', kind: 'data', icon: 'list', x: 120, y: 100, w: 200 },
+    { id: 'fn', label: 'Stencil', sub: '.struct("x ~ x x")', kind: 'service', icon: 'zap', tag: 'function', x: 120, y: 250, w: 200, appear: 1 },
+    { id: 'out', label: 'Speakers', sub: 'what gets through', kind: 'infra', icon: 'speaker', tag: 'audio', x: 120, y: 400, w: 200, appear: 2 },
+    { id: 'a', label: 'C minor chord: c3 eb3 g3', sub: 'held for the whole 2 s', kind: 'cell', x: 590, y: 100, w: 660, hide: 3 },
+    { id: 'b0', label: 'x', sub: '0 s', kind: 'cell', x: 335, y: 250, w: 150, appear: 1, hide: 3 },
+    { id: 'b1', label: '~', sub: '0.5 s', kind: 'cell', x: 505, y: 250, w: 150, appear: 1, hide: 3 },
+    { id: 'b2', label: 'x', sub: '1 s', kind: 'cell', x: 675, y: 250, w: 150, appear: 1, hide: 3 },
+    { id: 'b3', label: 'x', sub: '1.5 s', kind: 'cell', x: 845, y: 250, w: 150, appear: 1, hide: 3 },
+    { id: 'c0', label: 'chord', sub: '0.5 s long', kind: 'cell', x: 335, y: 400, w: 150, appear: 2, hide: 3 },
+    { id: 'c1', label: 'silence', sub: '0.5 s', kind: 'cell', x: 505, y: 400, w: 150, appear: 2, hide: 3 },
+    { id: 'c2', label: 'chord', sub: '0.5 s long', kind: 'cell', x: 675, y: 400, w: 150, appear: 2, hide: 3 },
+    { id: 'c3', label: 'chord', sub: '0.5 s long', kind: 'cell', x: 845, y: 400, w: 150, appear: 2, hide: 3 },
+    { id: 'ma0', label: '1st cycle', sub: 'chord, rest, chord, chord', kind: 'cell', x: 420, y: 100, w: 320, appear: 3 },
+    { id: 'ma1', label: '2nd cycle', sub: 'chord, rest, chord, chord', kind: 'cell', x: 760, y: 100, w: 320, appear: 3 },
+    { id: 'mb0', label: '1', sub: 'let through', kind: 'cell', x: 420, y: 250, w: 320, appear: 3 },
+    { id: 'mb1', label: '0', sub: 'block', kind: 'cell', x: 760, y: 250, w: 320, appear: 3 },
+    { id: 'mc0', label: '3 chords', sub: '0 s to 2 s', kind: 'cell', x: 420, y: 400, w: 320, appear: 3 },
+    { id: 'mc1', label: 'silence', sub: '2 s to 4 s', kind: 'cell', x: 760, y: 400, w: 320, appear: 3 },
+    { id: 'rule', label: 'struct: the stencil decides WHEN · mask: the stencil decides IF', sub: 'the notes always come from the pattern underneath', kind: 'note', x: 590, y: 500, w: 600, appear: 4 },
+  ],
+  edges: [
+    { id: 'p-a', from: 'pat', to: 'a', hide: 3 },
+    { id: 'f-b', from: 'fn', to: 'b0', appear: 1, hide: 3 },
+    { id: 'o-c', from: 'c0', to: 'out', appear: 2, hide: 3 },
+    { id: 'b0-c0', from: 'b0', to: 'c0', appear: 2, hide: 3 },
+    { id: 'b2-c2', from: 'b2', to: 'c2', appear: 2, hide: 3 },
+    { id: 'b3-c3', from: 'b3', to: 'c3', appear: 2, hide: 3 },
+    { id: 'p-m', from: 'pat', to: 'ma0', appear: 3 },
+    { id: 'f-m', from: 'fn', to: 'mb0', appear: 3 },
+    { id: 'o-m', from: 'mc0', to: 'out', appear: 3 },
+    { id: 'ma0-mb0', from: 'ma0', to: 'mb0', appear: 3 },
+    { id: 'mb0-mc0', from: 'mb0', to: 'mc0', appear: 3 },
+    { id: 'ma1-mb1', from: 'ma1', to: 'mb1', appear: 3 },
+  ],
+  steps: [
+    {
+      title: 'A chord with no rhythm',
+      text: [
+        'Mara plays a C minor chord: c3, eb3 and g3 together. Written like this it sounds once per cycle and rings for the whole 2 seconds.',
+        'The notes are right, but nothing moves. She wants the same chord to hit in a <b>rhythm</b>, and she does not want to retype the three notes for every hit.',
+      ],
+      focus: ['pat', 'a', 'p-a', 'g1'],
+      flows: [{ edge: 'p-a' }],
+      metrics: [{ label: 'Chords per cycle', value: '1', tone: 'info' }, { label: 'Length', value: '2 s' }],
+      code: 'chord',
+    },
+    {
+      title: 'struct: a rhythm written with x and ~',
+      text: [
+        '<b>struct</b> takes a second pattern that holds no notes at all, only a rhythm. An <code>x</code> means "something starts here", a <code>~</code> means "nothing here".',
+        '<code>.struct("x ~ x x")</code> cuts the cycle into 4 slots of 0.5 s: hit, rest, hit, hit.',
+      ],
+      focus: ['fn', 'b0', 'b1', 'b2', 'b3', 'f-b'],
+      flows: [{ edge: 'f-b' }],
+      states: { b0: 'good', b2: 'good', b3: 'good' },
+      metrics: [{ label: 'Slots', value: '4 × 0.5 s', tone: 'info' }, { label: 'x', value: '3' }, { label: '~', value: '1' }],
+      code: 'struct',
+    },
+    {
+      title: 'The chord shows through the holes',
+      text: [
+        'Think of the rhythm as a <b>stencil</b> laid over the chord. Where there is an x, the chord gets through. Where there is a ~, it does not.',
+        'The speakers play the chord at 0 s, 1 s and 1.5 s, each time for 0.5 s. The notes come from the first pattern, the timing from the stencil.',
+      ],
+      focus: ['a', 'b0', 'b2', 'b3', 'c0', 'c1', 'c2', 'c3', 'out', 'b0-c0', 'b2-c2', 'b3-c3', 'o-c'],
+      flows: [{ edge: 'b0-c0', label: 'chord', tone: 'good', delay: 0 }, { edge: 'b2-c2', tone: 'good', delay: 1 }, { edge: 'b3-c3', tone: 'good', delay: 1.5 }],
+      states: { c1: 'warn', out: 'good' },
+      metrics: [{ label: 'Chords per cycle', value: '3', tone: 'good' }, { label: 'Each', value: '0.5 s' }],
+      takeaway: 'struct keeps the notes and replaces the rhythm.',
+      code: ['chord', 'struct'],
+    },
+    {
+      title: 'mask: a stencil for whole cycles',
+      text: [
+        '<b>mask</b> uses 1 and 0 the same way, but it adds no rhythm. It only decides whether what is already there may pass: 1 lets it through, 0 blocks it.',
+        '<code>.mask("&lt;1 0&gt;")</code> has one value per cycle. The chords play for 2 s, then 2 s of silence, and so on.',
+      ],
+      focus: ['fn', 'ma0', 'ma1', 'mb0', 'mb1', 'mc0', 'mc1', 'ma0-mb0', 'mb0-mc0', 'ma1-mb1', 'f-m'],
+      flows: [{ edge: 'ma0-mb0', tone: 'good' }, { edge: 'mb0-mc0', tone: 'good', delay: 0.9 }, { edge: 'ma1-mb1', tone: 'bad', delay: 1.8 }],
+      states: { mb0: 'good', mb1: 'bad', mc1: 'warn' },
+      subs: { pat: 'chord + rhythm', fn: '.mask("<1 0>")' },
+      metrics: [{ label: 'Cycle 1', value: '3 chords', tone: 'good' }, { label: 'Cycle 2', value: '0 chords', tone: 'warn' }],
+      code: 'mask',
+    },
+    {
+      title: 'Two stencils, two questions',
+      text: [
+        'Both functions lay a simple on/off pattern over another pattern. struct answers <em>when</em> things happen. mask answers <em>if</em> they happen.',
+        'This is called <b>separating rhythm from notes</b>: Mara can change the chord and keep the rhythm, or change the rhythm and keep the chord, by editing one string.',
+      ],
+      focus: ['rule', 'pat', 'fn', 'out'],
+      states: { pat: 'good', fn: 'good', out: 'good', mb0: 'good', mb1: 'bad' },
+      takeaway: 'struct("x ~ x x") imposes a rhythm. mask("<1 0>") lets it through or silences it.',
+      code: ['struct', 'mask'],
+    },
+  ],
+  quiz: [
+    {
+      q: 'Mara plays note("c2").s("sawtooth").struct("x x ~ x"). What does she hear in one cycle of 2 s?',
+      options: [
+        'Three bass notes of 0.5 s, with silence from 1 s to 1.5 s',
+        'One bass note that lasts 2 s',
+        'Four bass notes of 0.5 s',
+        'Three bass notes that share the 2 s equally',
+      ],
+      answer: 0,
+      why: 'struct imposes its rhythm on the note. Four slots of 0.5 s: x, x, ~, x. The note sounds in the three x slots and the third slot stays silent.',
+    },
+    {
+      q: 'She adds .mask("<1 1 1 0>") to her kick drum s("bd*4"). What happens?',
+      options: [
+        'The kick plays for 3 cycles (6 s), then is silent for 1 cycle (2 s)',
+        'The kick plays 3 of its 4 hits in every cycle',
+        'The kick gets a new rhythm of 3 hits',
+        'The kick plays only on every 4th cycle',
+      ],
+      answer: 0,
+      why: 'The angle brackets give one value per cycle. mask lets the pattern through where the value is 1 and blocks it where it is 0. It never adds or moves hits.',
+    },
+  ],
+  readMore: [
+    { title: 'Conditional modifiers', url: 'https://strudel.cc/learn/conditional-modifiers/' },
+    { title: 'Mini-notation', url: 'https://strudel.cc/learn/mini-notation/' },
+  ],
+});
