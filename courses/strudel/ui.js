@@ -120,3 +120,15 @@ FR_I18N.courseUi["id"] = {   // Bahasa Indonesia
   "land.steps.lede": "Ikuti urutannya: tiap langkah dibangun di atas langkah sebelumnya. Tiap pelajaran butuh sekitar empat menit, dan setiap baris kode bisa ditempel ke strudel.cc.",
   "land.credit": "Daftar bacaan menautkan ke {roadmap} di strudel.cc; tidak ada yang disalin dari sana. Strudel adalah perangkat lunak bebas (AGPL-3.0) karya para kontributor Strudel, sebuah port dari Tidal Cycles. Pengantar langkah, pelajaran, dan diagram adalah karya asli dan tidak didukung secara resmi oleh proyek Strudel.",
 };
+
+FR_I18N.courseUi["vi"] = {   // Tiếng Việt
+  "site.title": "{site} · Strudel qua các bài học hoạt hình",
+  "brand.sub": "Live coding âm nhạc, có hoạt hình",
+  "roadmap.name": "Tài liệu Strudel",
+  "land.kicker": "Strudel · {n} bài học hoạt hình",
+  "land.title": "Gõ một dòng, nghe một beat: làm nhạc bằng code",
+  "land.lede": "Strudel là một nhạc cụ miễn phí chạy ngay trong trình duyệt: bạn gõ pattern và chúng lặp lại thành nhạc. Chu kỳ, dấu ngoặc, sample, nốt, âm giai, synth, hiệu ứng, tín hiệu và các mẹo với pattern: xem từng thứ chuyển động trong lúc Mara dựng một bản nhạc cho set live của cô. {steps} bước, {n} sơ đồ chuyển động và một bài kiểm tra nhanh sau mỗi bài học.",
+  "land.steps.title": "{n} bước, từ một tiếng kick đến một set live",
+  "land.steps.lede": "Đi theo thứ tự: mỗi bước dựa trên bước trước. Mỗi bài học mất khoảng bốn phút, và dòng code nào cũng dán được vào strudel.cc.",
+  "land.credit": "Các danh sách đọc thêm dẫn tới {roadmap} tại strudel.cc; không có gì được sao chép từ đó. Strudel là phần mềm tự do (AGPL-3.0) của những người đóng góp cho Strudel, một bản port của Tidal Cycles. Phần giới thiệu các bước, bài học và sơ đồ là nguyên bản và không được dự án Strudel bảo trợ.",
+};
