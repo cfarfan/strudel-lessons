@@ -9,7 +9,7 @@
 window.COURSE = {
   id: 'strudel',
   stepFiles: 14,                                  // lessons/step00.js .. step13.js
-  translations: ['es', 'pt-BR', 'de', 'fr', 'it', 'nl'],                               // folders in i18n/; other languages fall back to English text
+  translations: ['es', 'pt-BR', 'de', 'fr', 'it', 'nl', 'pl'],                               // folders in i18n/; other languages fall back to English text
   color: '#ee8ff0',                               // the course's color: course home stripe, sidebar mark, its card on the hub
   codeLangs: ['js'],                              // Strudel code is JavaScript: the only tab of the code panel
   stepIcons: ['terminal', 'clock', 'layers', 'merge', 'box', 'key', 'steps', 'wave', 'filter', 'trend', 'zap', 'dice', 'chip', 'speaker'],
