@@ -6,7 +6,7 @@ window.LESSONS.push({
   summary: 'Three patterns play at once and one of them sounds harsh. Mara uses highlighting, a pianoroll, a scope and colors to see which line is making which sound.',
   code: { js: `
     $: s("bd*4, [~ cp]*2").bank("RolandTR909")     //@drums
-    $: note("c2 c3 eb2 g2").s("sawtooth").lpf(800) //@bass
+    $: note("c2 c3 eb2 g2").s("sawtooth").lpf(3000) //@bass
       .color("cyan")._scope()         // waveform //@scope
     $: n("0 2 4 7").scale("C4:minor").s("piano")   //@mel
       .color("magenta")._pianoroll()  // notes //@roll
@@ -98,8 +98,8 @@ window.LESSONS.push({
     {
       title: 'Found it: the bass',
       text: [
-        'Now Mara listens for the harsh sound and watches. Every time it comes, the bass line lights up and its scope shows tall, sharp teeth. The melody and the drums are innocent.',
-        'She lowers the number in <code>.lpf(800)</code> on that one line and presses Ctrl+Enter. Performers call this <b>reading the screen</b>.',
+        'Now Mara listens for the harsh sound and watches. The melody\'s pianoroll shows nothing unusual. The scope of the bass shows tall, sharp teeth on every note. The melody and the drums are innocent.',
+        'She lowers the number in <code>.lpf(3000)</code> to 800 on that one line and presses Ctrl+Enter. Performers call this <b>reading the screen</b>.',
       ],
       focus: ['bass', 'scope', 'out', 'b0', 'b1', 'b2', 'b3', 'c-s', 'b-c'],
       flows: [{ edge: 'b-c', tone: 'warn' }, { edge: 'c-s', tone: 'warn', delay: 0.8 }],
@@ -233,7 +233,7 @@ window.LESSONS.push({
     {
       title: 'One change per Ctrl+Enter',
       text: [
-        'At minute 16 she tries <code>C4:major</code> on the melody. It clashes with the bass at once: the melody now plays e where the bass plays eb.',
+        'At minute 16 she tries <code>C4:major</code> on the melody. It clashes at once: the melody now has an e, and the bass line has an eb.',
         'Because it was her only change, the fix is obvious: Ctrl+Z, Ctrl+Enter, and the old version is back. This habit is her <b>safety net</b>.',
       ],
       focus: ['mara', 'editor', 'mel', 'undo', 'm-e', 'e-m'],
@@ -251,8 +251,8 @@ window.LESSONS.push({
         'You know everything she used: patterns and cycles, samples, notes, synths, effects, pattern functions, and a scheduler that lets you change it all live. That is <b>live coding</b>. Open strudel.cc and play.',
       ],
       focus: ['mara', 'editor', 'drums', 'bass', 'mel', 'out', 'recap'],
-      states: { mara: 'good', editor: 'good', drums: 'good', bass: 'good', mel: 'good', out: 'good' },
-      subs: { mel: '$: piano, C minor', out: 'silence', drums: '$: TR-909 kit' },
+      states: { mara: 'good', editor: 'good', bass: 'good', mel: 'good', out: 'good' },
+      subs: { mel: '$: piano, C minor', out: 'silence' },
       metrics: [{ label: 'Set time', value: '20:00', tone: 'good' }, { label: 'Lines of code', value: '3' }, { label: 'Moves', value: '5' }],
       takeaway: 'A live set is a short text and a few small, reversible moves.',
       code: 'keys',
