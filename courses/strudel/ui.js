@@ -1,7 +1,8 @@
 // Course text for the Strudel course: tab title, sidebar subtitle and the course-home copy.
 // Shared interface strings live in i18n/ui.js; a key here overrides one there for this course only.
 
-FR_I18N.courseUi["en"] = {   // English
+FR_I18N.courseUi["en"] = {
+  "code.open": "Open in Strudel",   // English
   "site.title": "{site} · Strudel, in Animated Lessons",
   "brand.sub": "Live coding music, animated",
   "roadmap.name": "Strudel documentation",
@@ -13,7 +14,8 @@ FR_I18N.courseUi["en"] = {   // English
   "land.credit": "Reading lists link to the {roadmap} at strudel.cc; nothing is copied from it. Strudel is free software (AGPL-3.0) by the Strudel contributors, a port of Tidal Cycles. Step intros, lessons and diagrams are original and not endorsed by the Strudel project.",
 };
 
-FR_I18N.courseUi["es"] = {   // Español
+FR_I18N.courseUi["es"] = {
+  "code.open": "Abrir en Strudel",   // Español
   "site.title": "{site} · Strudel, en lecciones animadas",
   "brand.sub": "Live coding de música, animado",
   "roadmap.name": "Documentación de Strudel",
@@ -25,7 +27,8 @@ FR_I18N.courseUi["es"] = {   // Español
   "land.credit": "Las listas de lectura enlazan a la {roadmap} en strudel.cc; no se copia nada de ella. Strudel es software libre (AGPL-3.0) de los colaboradores de Strudel, un port de Tidal Cycles. Las introducciones de los pasos, las lecciones y los diagramas son originales y no están avalados por el proyecto Strudel.",
 };
 
-FR_I18N.courseUi["pt-BR"] = {   // Português (Brasil)
+FR_I18N.courseUi["pt-BR"] = {
+  "code.open": "Abrir no Strudel",   // Português (Brasil)
   "site.title": "{site} · Strudel em aulas animadas",
   "brand.sub": "Música com live coding, animada",
   "roadmap.name": "Documentação do Strudel",
@@ -37,7 +40,8 @@ FR_I18N.courseUi["pt-BR"] = {   // Português (Brasil)
   "land.credit": "As listas de leitura levam à {roadmap} em strudel.cc; nada foi copiado de lá. O Strudel é software livre (AGPL-3.0) dos contribuidores do Strudel, um port do Tidal Cycles. As introduções das etapas, as aulas e os diagramas são originais e não têm o endosso do projeto Strudel.",
 };
 
-FR_I18N.courseUi["de"] = {   // Deutsch
+FR_I18N.courseUi["de"] = {
+  "code.open": "In Strudel öffnen",   // Deutsch
   "site.title": "{site} · Strudel in animierten Lektionen",
   "brand.sub": "Live Coding für Musik, animiert",
   "roadmap.name": "Strudel-Dokumentation",
@@ -49,7 +53,8 @@ FR_I18N.courseUi["de"] = {   // Deutsch
   "land.credit": "Die Leselisten verlinken auf die {roadmap} auf strudel.cc; nichts wurde von dort kopiert. Strudel ist freie Software (AGPL-3.0) der Strudel-Mitwirkenden, eine Portierung von Tidal Cycles. Schritt-Einleitungen, Lektionen und Diagramme sind eigenständig und nicht vom Strudel-Projekt unterstützt.",
 };
 
-FR_I18N.courseUi["fr"] = {   // Français
+FR_I18N.courseUi["fr"] = {
+  "code.open": "Ouvrir dans Strudel",   // Français
   "site.title": "{site} · Strudel, en leçons animées",
   "brand.sub": "Live coding musical, animé",
   "roadmap.name": "Documentation de Strudel",
@@ -61,7 +66,8 @@ FR_I18N.courseUi["fr"] = {   // Français
   "land.credit": "Les listes de lecture renvoient à la {roadmap} sur strudel.cc ; rien n'en est copié. Strudel est un logiciel libre (AGPL-3.0) des contributeurs de Strudel, un portage de Tidal Cycles. Les introductions des étapes, les leçons et les schémas sont originaux et ne sont pas approuvés par le projet Strudel.",
 };
 
-FR_I18N.courseUi["nl"] = {   // Nederlands
+FR_I18N.courseUi["nl"] = {
+  "code.open": "Openen in Strudel",   // Nederlands
   "site.title": "{site} · Strudel in geanimeerde lessen",
   "brand.sub": "Live coding van muziek, geanimeerd",
   "roadmap.name": "Strudel-documentatie",
@@ -73,7 +79,8 @@ FR_I18N.courseUi["nl"] = {   // Nederlands
   "land.credit": "De leeslijsten linken naar de {roadmap} op strudel.cc; er is niets uit gekopieerd. Strudel is vrije software (AGPL-3.0) van de Strudel-bijdragers, een port van Tidal Cycles. De intro's van de stappen, de lessen en de diagrammen zijn origineel en worden niet onderschreven door het Strudel-project.",
 };
 
-FR_I18N.courseUi["it"] = {   // Italiano
+FR_I18N.courseUi["it"] = {
+  "code.open": "Apri in Strudel",   // Italiano
   "site.title": "{site} · Strudel, in lezioni animate",
   "brand.sub": "Musica in live coding, animata",
   "roadmap.name": "Documentazione di Strudel",
@@ -85,7 +92,8 @@ FR_I18N.courseUi["it"] = {   // Italiano
   "land.credit": "Le liste di lettura rimandano alla {roadmap} su strudel.cc; niente è copiato da lì. Strudel è software libero (AGPL-3.0) dei contributori di Strudel, un port di Tidal Cycles. Le introduzioni dei passi, le lezioni e i diagrammi sono originali e non sono approvati dal progetto Strudel.",
 };
 
-FR_I18N.courseUi["pl"] = {   // Polski
+FR_I18N.courseUi["pl"] = {
+  "code.open": "Otwórz w Strudel",   // Polski
   "site.title": "{site} · Strudel w animowanych lekcjach",
   "brand.sub": "Live coding muzyki, animowany",
   "roadmap.name": "Dokumentacja Strudel",
@@ -97,7 +105,8 @@ FR_I18N.courseUi["pl"] = {   // Polski
   "land.credit": "Listy lektur prowadzą do: {roadmap} na strudel.cc. Nic nie jest z niej skopiowane. Strudel to wolne oprogramowanie (AGPL-3.0) tworzone przez współtwórców Strudel, port Tidal Cycles. Wstępy do kroków, lekcje i diagramy są oryginalne i nie są firmowane przez projekt Strudel.",
 };
 
-FR_I18N.courseUi["tr"] = {   // Türkçe
+FR_I18N.courseUi["tr"] = {
+  "code.open": "Strudel'de aç",   // Türkçe
   "site.title": "{site} · Animasyonlu derslerle Strudel",
   "brand.sub": "Live coding ile müzik, animasyonlu",
   "roadmap.name": "Strudel dokümantasyonu",
@@ -109,7 +118,8 @@ FR_I18N.courseUi["tr"] = {   // Türkçe
   "land.credit": "Okuma listeleri strudel.cc'deki {roadmap} sayfalarına bağlantı verir; oradan hiçbir şey kopyalanmadı. Strudel, Strudel katkıcılarının özgür yazılımıdır (AGPL-3.0) ve Tidal Cycles'ın bir port'udur. Adım girişleri, dersler ve diyagramlar özgündür ve Strudel projesi tarafından onaylanmış değildir.",
 };
 
-FR_I18N.courseUi["id"] = {   // Bahasa Indonesia
+FR_I18N.courseUi["id"] = {
+  "code.open": "Buka di Strudel",   // Bahasa Indonesia
   "site.title": "{site} · Strudel, dalam Pelajaran Animasi",
   "brand.sub": "Live coding musik, dalam animasi",
   "roadmap.name": "Dokumentasi Strudel",
@@ -121,7 +131,8 @@ FR_I18N.courseUi["id"] = {   // Bahasa Indonesia
   "land.credit": "Daftar bacaan menautkan ke {roadmap} di strudel.cc; tidak ada yang disalin dari sana. Strudel adalah perangkat lunak bebas (AGPL-3.0) karya para kontributor Strudel, sebuah port dari Tidal Cycles. Pengantar langkah, pelajaran, dan diagram adalah karya asli dan tidak didukung secara resmi oleh proyek Strudel.",
 };
 
-FR_I18N.courseUi["vi"] = {   // Tiếng Việt
+FR_I18N.courseUi["vi"] = {
+  "code.open": "Mở trong Strudel",   // Tiếng Việt
   "site.title": "{site} · Strudel qua các bài học hoạt hình",
   "brand.sub": "Live coding âm nhạc, có hoạt hình",
   "roadmap.name": "Tài liệu Strudel",
@@ -133,7 +144,8 @@ FR_I18N.courseUi["vi"] = {   // Tiếng Việt
   "land.credit": "Các danh sách đọc thêm dẫn tới {roadmap} tại strudel.cc; không có gì được sao chép từ đó. Strudel là phần mềm tự do (AGPL-3.0) của những người đóng góp cho Strudel, một bản port của Tidal Cycles. Phần giới thiệu các bước, bài học và sơ đồ là nguyên bản và không được dự án Strudel bảo trợ.",
 };
 
-FR_I18N.courseUi["uk"] = {   // Українська
+FR_I18N.courseUi["uk"] = {
+  "code.open": "Відкрити в Strudel",   // Українська
   "site.title": "{site} · Strudel в анімованих уроках",
   "brand.sub": "Лайвкодинг музики, анімовано",
   "roadmap.name": "Документація Strudel",
@@ -145,7 +157,8 @@ FR_I18N.courseUi["uk"] = {   // Українська
   "land.credit": "Списки для читання ведуть на сторінки ресурсу «{roadmap}» на strudel.cc; звідти нічого не скопійовано. Strudel — це вільне програмне забезпечення (AGPL-3.0) від учасників проєкту Strudel, порт Tidal Cycles. Вступи до кроків, уроки й діаграми оригінальні й не схвалені проєктом Strudel.",
 };
 
-FR_I18N.courseUi["el"] = {   // Ελληνικά
+FR_I18N.courseUi["el"] = {
+  "code.open": "Άνοιγμα στο Strudel",   // Ελληνικά
   "site.title": "{site} · Strudel, σε κινούμενα μαθήματα",
   "brand.sub": "Μουσική με live coding, σε κίνηση",
   "roadmap.name": "Τεκμηρίωση του Strudel",
@@ -157,7 +170,8 @@ FR_I18N.courseUi["el"] = {   // Ελληνικά
   "land.credit": "Οι λίστες ανάγνωσης παραπέμπουν στην {roadmap} στο strudel.cc· τίποτα δεν έχει αντιγραφεί από εκεί. Το Strudel είναι ελεύθερο λογισμικό (AGPL-3.0) των συντελεστών του Strudel, ένα port του Tidal Cycles. Οι εισαγωγές των βημάτων, τα μαθήματα και τα διαγράμματα είναι πρωτότυπα και δεν έχουν την έγκριση του έργου Strudel.",
 };
 
-FR_I18N.courseUi["ru"] = {   // Русский
+FR_I18N.courseUi["ru"] = {
+  "code.open": "Открыть в Strudel",   // Русский
   "site.title": "{site} · Strudel в анимированных уроках",
   "brand.sub": "Музыкальный лайвкодинг в анимации",
   "roadmap.name": "Документация Strudel",
@@ -169,7 +183,8 @@ FR_I18N.courseUi["ru"] = {   // Русский
   "land.credit": "Списки для чтения ведут на страницу «{roadmap}» на strudel.cc; оттуда ничего не скопировано. Strudel — свободное ПО (AGPL-3.0) от участников проекта Strudel, порт Tidal Cycles. Вступления к шагам, уроки и диаграммы оригинальные и не одобрены проектом Strudel.",
 };
 
-FR_I18N.courseUi["ja"] = {   // 日本語
+FR_I18N.courseUi["ja"] = {
+  "code.open": "Strudel で開く",   // 日本語
   "site.title": "{site} · アニメーションで学ぶ Strudel",
   "brand.sub": "音楽のライブコーディングをアニメーションで",
   "roadmap.name": "Strudel のドキュメント",

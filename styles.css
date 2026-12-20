@@ -139,6 +139,7 @@ h2 { font-size: 19px; margin: 28px 0 10px; letter-spacing: -.01em; }
   border-radius: 8px; cursor: pointer; }
 .code-tabs button[aria-selected="true"] { border-color: var(--wire); background: var(--panel); color: var(--ink); box-shadow: 2px 2px 0 var(--wire); }
 .code-copy:hover, .code-tabs button:hover { color: var(--ink); }
+.code-open { text-decoration: none; white-space: nowrap; }
 .code-body { font-variant-ligatures: none; margin: 0; padding: 10px 0; overflow: auto; max-height: 460px; font: 500 13px/1.55 var(--mono); color: var(--ink); tab-size: 4; }
 .code-body code { display: block; min-width: max-content; }
 .code .ln { display: block; padding: 0 14px 0 0; white-space: pre; border-left: 3px solid transparent; transition: background .25s, opacity .25s; }

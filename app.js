@@ -574,13 +574,16 @@
     const lines = parseCode(l.code[lang.k]);
     box.innerHTML = `<div class="code-head"><div class="code-tabs" role="tablist" aria-label="${esc(t('code.lang'))}">${langs.map(x =>
         `<button type="button" role="tab" aria-selected="${x === lang}" data-k="${x.k}">${x.name}</button>`).join('')}</div>
+      ${window.COURSE.codeOpen ? `<a class="code-copy code-open" target="_blank" rel="noopener">${esc(t('code.open'))} ↗</a>` : ''}
       <button type="button" class="code-copy">${esc(t('code.copy'))}</button></div>
       <pre class="code-body" aria-label="${esc(t('code.title'))}"><code>${lines.map((x, k) =>
         `<span class="ln" data-tags="${x.tags.join(' ')}"><i>${k + 1}</i>${hiCode(x.text, lang) || ' '}</span>`).join('')}</code></pre>`;
     box.querySelectorAll('.code-tabs button').forEach(b => b.onclick = () => {
       localStorage.setItem('fr.codeLang', b.dataset.k); renderCode(l); if (current) litCode(l.steps[current.i]);
     });
-    box.querySelector('.code-copy').onclick = e => {
+    const open = box.querySelector('.code-open');   // course.codeOpen: a URL that takes the code as base64 after it (Strudel's REPL)
+    if (open) open.href = window.COURSE.codeOpen + encodeURIComponent(btoa(String.fromCharCode(...new TextEncoder().encode(lines.map(x => x.text).join('\n')))));
+    box.querySelector('button.code-copy').onclick = e => {
       const b = e.currentTarget;
       navigator.clipboard?.writeText(lines.map(x => x.text).join('\n')).then(() => {
         b.textContent = t('code.copied'); setTimeout(() => { b.textContent = t('code.copy'); }, 1400);
